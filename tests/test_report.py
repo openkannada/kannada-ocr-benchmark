@@ -121,3 +121,17 @@ def test_outputs_from_another_scan_are_stale(tmp_path):
     assert set(fresh) == {"0001", "0003"}
     assert fresh["0003"]["text"] == "ಹೊಸದು"
     assert report(gold, results)["systems"]["easyocr"]["status"].startswith("incomplete: 1 of 3")
+
+
+def test_private_systems_stay_out_of_the_public_tables(tmp_path):
+    from kocr_bench.report import private_report
+
+    texts = [p["text"] for p in PAGES]
+    gold, results = write(tmp_path, {"lipignani": texts, "tesseract-kan_ft_ofl3-psm4": texts})
+    out = report(gold, results)
+    assert out["systems"]["lipignani"]["status"].startswith("run privately")
+    assert "subsets" not in out["systems"]["lipignani"]
+    private = private_report(gold, results, "lipignani")
+    assert private["subsets"]["all"]["cer"] == 0
+    assert private["cer_difference"]["all"][0] == 0
+    assert (results / "private" / "lipignani.json").exists()

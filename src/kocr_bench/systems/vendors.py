@@ -96,10 +96,9 @@ OTHER_WORK = [
     ),
     OtherWork(
         name="Lipi Gnani, MILE lab, IISc (MILE-IISc/MILE-OCR-Engine)",
-        status="Source and models are on GitHub (SVM classifiers and a Keras CRNN), with no license in "
-        "this or any other MILE-IISc repository, so no license grants use. It builds as a Linux amd64 "
-        "Docker image on MILE's tensorflow-with-opencv base. Not scored here until the license is settled; "
-        "its web app (MILE-IISc/ocr-web-app) must be self-hosted, and no gold page was sent anywhere.",
+        status="Source and models are on GitHub with no license in any MILE-IISc repository. It is scored "
+        "privately, in a local Docker container with no network, built by scripts/lipignani.sh; none of "
+        "its code or models is stored here, and its scores are held until the MILE lab has seen them.",
         source="https://github.com/MILE-IISc/MILE-OCR-Engine",
         checked="2026-11-19",
     ),

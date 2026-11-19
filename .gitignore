@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 .ruff_cache/
 .pytest_cache/
+# Outputs of systems run privately, such as Lipi Gnani; only their scores are committed.
+results/predictions/lipignani.*

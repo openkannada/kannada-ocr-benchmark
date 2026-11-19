@@ -27,7 +27,7 @@ class System:
 
 
 def registry(tessdata: Path) -> dict[str, System]:
-    from . import dots, easy, indicphoto, surya, tesseract, vendors
+    from . import dots, easy, indicphoto, lipignani, surya, tesseract, vendors
 
     systems = [
         *tesseract.systems(tessdata),
@@ -35,6 +35,7 @@ def registry(tessdata: Path) -> dict[str, System]:
         surya.SYSTEM,
         indicphoto.SYSTEM,
         dots.SYSTEM,
+        lipignani.SYSTEM,
         *vendors.SYSTEMS,
     ]
     return {s.key: s for s in systems}

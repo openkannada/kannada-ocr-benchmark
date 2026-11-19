@@ -61,8 +61,12 @@ def report(gold: Path, results: Path) -> dict:
     out: dict = {"normalization": NORMALIZATION, "pages": len(pages), "systems": {}, "comparisons": []}
     page_scores: dict[str, list[PageScore]] = {}
     for key, system in systems.items():
-        predictions = load_predictions(results, key, pages)
         entry: dict = {"label": system.label, "kind": system.kind, "license": system.license}
+        if system.details.get("private"):
+            entry["status"] = "run privately; scores are held until its developers have seen them"
+            out["systems"][key] = entry
+            continue
+        predictions = load_predictions(results, key, pages)
         missing = [p["id"] for p in pages if p["id"] not in predictions]
         if not predictions:
             entry["status"] = system.details.get("status", "not run yet")
@@ -238,5 +242,40 @@ def robustness(gold: Path, results: Path, binary: Path, form: str = "canonical")
                 out["systems"][key][subset][f"rank_{metric}"] = rank
     (results / f"robustness-kannadi-{form}.json").write_text(
         json.dumps(out, indent=1) + "\n", encoding="utf-8"
+    )
+    return out
+
+
+def private_report(gold: Path, results: Path, key: str, against: str = "tesseract-kan_ft_ofl3-psm4") -> dict:
+    """Scores of 1 privately run system, with its paired difference against `against`, written to
+    results/private/<key>.json. Its outputs stay out of the repository."""
+    pages = goldset.load(gold)
+    by_id = {p["id"]: p for p in pages}
+    predictions = load_predictions(results, key, pages)
+    if len(predictions) != len(pages):
+        raise SystemExit(f"{key}: {len(pages) - len(predictions)} of {len(pages)} pages missing")
+    scores = score_system(pages, predictions)
+    other = score_system(pages, load_predictions(results, against, pages))
+    out = {
+        "system": key,
+        "label": registry(Path("data/tessdata"))[key].label,
+        "normalization": NORMALIZATION,
+        "seconds_per_page": round(sum(predictions[p["id"]]["seconds"] for p in pages) / len(pages), 2),
+        "subsets": {
+            subset: summarize([s for s in scores if in_subset(by_id[s.page_id], subset)])
+            for subset in SUBSETS
+        },
+        "minus": against,
+        "cer_difference": {},
+    }
+    for subset in SUBSETS:
+        a = [s for s in scores if in_subset(by_id[s.page_id], subset)]
+        b = [s for s in other if in_subset(by_id[s.page_id], subset)]
+        diff, low, high = paired_difference(a, b, cer)
+        out["cer_difference"][subset] = [diff, low, high]
+    folder = results / "private"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{key}.json").write_text(
+        json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
     return out

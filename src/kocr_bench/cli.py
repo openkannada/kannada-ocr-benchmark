@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from . import goldset
@@ -41,6 +42,9 @@ def main(argv: list[str] | None = None) -> None:
 
     sub.add_parser("report", help="score every system and write results/")
 
+    p = sub.add_parser("report-private", help="score 1 privately run system into results/private/")
+    p.add_argument("system")
+
     p = sub.add_parser("robustness", help="rescore with `kannadi normalize` and compare rankings")
     p.add_argument("kannadi", type=Path, help="path to a kannadi binary with the normalize command")
     p.add_argument("--form", default="canonical", choices=["canonical", "legacy", "search"])
@@ -71,13 +75,15 @@ def main(argv: list[str] | None = None) -> None:
         from .report import report
 
         report(GOLD, RESULTS)
+    elif args.command == "report-private":
+        from .report import private_report
+
+        print(json.dumps(private_report(GOLD, RESULTS, args.system)["subsets"], indent=1))
     elif args.command == "robustness":
         from .report import robustness
 
         robustness(GOLD, RESULTS, args.kannadi, args.form)
     elif args.command == "overlap":
-        import json
-
         from .overlap import shared_share
 
         pages = goldset.load(GOLD)

@@ -49,3 +49,9 @@ def test_dots_markup_is_stripped():
 
     assert strip_markup("```text\nಕನ್ನಡ\n```<|endoftext|>") == "ಕನ್ನಡ"
     assert strip_markup("ಕನ್ನಡ<|im_end|>") == "ಕನ್ನಡ"
+
+
+def test_lipignani_blocks_join_in_order():
+    from kocr_bench.systems.lipignani import join_blocks
+
+    assert join_blocks({10: "ಹತ್ತು\n", 2: "ಎರಡು", 1: " ಒಂದು"}) == "ಒಂದು\nಎರಡು\nಹತ್ತು"
