@@ -909,6 +909,12 @@
    "checked": "2026-11-19"
   },
   {
+   "name": "Lipi Gnani, MILE lab, IISc (MILE-IISc/MILE-OCR-Engine)",
+   "status": "Source and models are on GitHub (SVM classifiers and a Keras CRNN), with no license in this or any other MILE-IISc repository, so no license grants use. It builds as a Linux amd64 Docker image on MILE's tensorflow-with-opencv base. Not scored here until the license is settled; its web app (MILE-IISc/ocr-web-app) must be self-hosted, and no gold page was sent anywhere.",
+   "source": "https://github.com/MILE-IISc/MILE-OCR-Engine",
+   "checked": "2026-11-19"
+  },
+  {
    "name": "IndicOCR (bodhan-ai/indic-ocr)",
    "status": "Gated behind a custom license on Hugging Face; not scored until the license is accepted.",
    "source": "https://huggingface.co/bodhan-ai/indic-ocr",
