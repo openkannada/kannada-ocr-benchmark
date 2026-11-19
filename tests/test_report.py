@@ -10,9 +10,30 @@ from kocr_bench.kannadi import kannadi_normalizer
 from kocr_bench.report import report, robustness
 
 PAGES = [
-    {"id": "0001", "subset": "old", "book": "A", "text": "ಕನ್ನಡ ನಾಡು ನುಡಿ", "image_sha256": "a"},
-    {"id": "0002", "subset": "modern", "book": "B", "text": "ಹೊಸ ಪುಸ್ತಕ ಇದು", "image_sha256": "b"},
-    {"id": "0003", "subset": "degraded", "book": "C", "text": "ಹಳೆಯ ಕಾಗದ", "image_sha256": "c"},
+    {
+        "id": "0001",
+        "subset": "old",
+        "book": "A",
+        "text": "ಕನ್ನಡ ನಾಡು ನುಡಿ",
+        "image_sha256": "a",
+        "image_width": 1280,
+    },
+    {
+        "id": "0002",
+        "subset": "modern",
+        "book": "B",
+        "text": "ಹೊಸ ಪುಸ್ತಕ ಇದು",
+        "image_sha256": "b",
+        "image_width": 800,
+    },
+    {
+        "id": "0003",
+        "subset": "degraded",
+        "book": "C",
+        "text": "ಹಳೆಯ ಕಾಗದ",
+        "image_sha256": "c",
+        "image_width": 900,
+    },
 ]
 
 
@@ -47,6 +68,8 @@ def test_report_scores_complete_runs_and_lists_the_rest(tmp_path):
     assert stock["status"] == "scored"
     assert stock["subsets"]["old"]["cer"] == pytest.approx(1 / 15)
     assert stock["subsets"]["modern"]["cer"] == 0
+    assert stock["scan_width"]["1000 px or wider"]["cer"] == pytest.approx(1 / 15)
+    assert stock["scan_width"]["under 1000 px"]["cer"] == 0
     assert out["systems"]["tesseract-kan_ft_ofl3-psm3"]["subsets"]["all"]["cer"] == 0
     assert out["systems"]["easyocr"]["status"].startswith("incomplete: 2 of 3")
     assert out["systems"]["gemini"]["status"].startswith("pending")

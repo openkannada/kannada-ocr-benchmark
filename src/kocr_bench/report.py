@@ -16,6 +16,14 @@ from .systems import registry
 from .systems.vendors import OTHER_WORK, UNSUPPORTED
 
 SUBSETS = ("modern", "old", "degraded", "all")
+SMALL_SCAN = 1000
+"""Scans under this width in pixels; most modern Wikisource scans are 680 to 950 pixels wide."""
+
+
+def width_band(page: dict) -> str:
+    return f"under {SMALL_SCAN} px" if page["image_width"] < SMALL_SCAN else f"{SMALL_SCAN} px or wider"
+
+
 COMPARISONS = (
     ("tesseract-kan_ft_ofl3-psm3", "tesseract-kan-psm3"),
     ("tesseract-kan_ft_ofl3-psm4", "tesseract-kan-psm4"),
@@ -71,6 +79,10 @@ def report(gold: Path, results: Path) -> dict:
             entry["subsets"] = {
                 subset: summarize([s for s in scores if in_subset(by_id[s.page_id], subset)])
                 for subset in SUBSETS
+            }
+            entry["scan_width"] = {
+                band: summarize([s for s in scores if width_band(by_id[s.page_id]) == band])
+                for band in sorted({width_band(p) for p in pages}, reverse=True)
             }
         out["systems"][key] = entry
     by_id = {p["id"]: p for p in pages}
@@ -132,6 +144,25 @@ def markdown(out: dict, pages: list[dict]) -> str:
                 low, high = s[f"{metric}_95"]
                 cells.append(f"{pct(s[metric])} [{pct(low)}, {pct(high)}]")
             lines.append(f"| {entry['label']} | " + " | ".join(cells) + f" | {entry['seconds_per_page']} |")
+        lines.append("")
+    if ranked:
+        bands = list(ranked[0][1]["scan_width"])
+        lines += [
+            "## CER by scan width",
+            "",
+            "All subsets together, split by the width of the scan the system read.",
+            "",
+            "| System | "
+            + " | ".join(f"{b} ({ranked[0][1]['scan_width'][b]['pages']} pages)" for b in bands)
+            + " |",
+            "|---|" + "---|" * len(bands),
+        ]
+        for _, entry in ranked:
+            cells = []
+            for band in bands:
+                s = entry["scan_width"][band]
+                cells.append(f"{pct(s['cer'])} [{pct(s['cer_95'][0])}, {pct(s['cer_95'][1])}]")
+            lines.append(f"| {entry['label']} | " + " | ".join(cells) + " |")
         lines.append("")
     if out["comparisons"]:
         lines += [
