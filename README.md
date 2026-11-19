@@ -2,7 +2,7 @@
 
 An independent benchmark of OCR for printed Kannada: modern print, pre-1950 print and degraded scans. Nobody else publishes independent numbers for Kannada print or old print.
 
-- **Gold set:** 234 proofread pages from 49 books on [Kannada Wikisource](https://kn.wikisource.org), printed from 1848 to 2024. The text is under CC BY-SA 4.0, and every scan is public domain or CC BY-SA. Each page is pinned to a Wikisource revision and a scan SHA-256, and records its source and license.
+- **Gold set:** 229 proofread pages from 48 books on [Kannada Wikisource](https://kn.wikisource.org), printed from 1848 to 2024. The text is under CC BY-SA 4.0, and every scan is public domain or CC BY-SA. Each page is pinned to a Wikisource revision and a scan SHA-256, and records its source and license.
 - **Systems:** stock Tesseract, Open Kannada's Tesseract fine-tune, EasyOCR, Surya, IndicPhotoOCR and dots.mocr, all run on 1 Mac. Gemini, Google Document AI and Sarvam Vision are paid services and wait on approval.
 - **Scoring:** character and word error rates after 1 shared normalization, per subset, with 95% intervals from resampling whole books.
 
@@ -18,7 +18,7 @@ Full tables, with word error rates and paired differences, are in [results/resul
 |---|---|---|---|---|
 | modern | 70 | 11 | 1955 to 2024 | offset print, mostly 680 to 950 pixel scans |
 | old | 122 | 34 | 1848 to 1948 | letterpress, old typefaces and spellings |
-| degraded | 42 | 13 | 1868 to 2024 | faded, discolored, low-resolution or speckled scans |
+| degraded | 37 | 12 | 1868 to 2024 | faded, discolored, low-resolution or speckled scans |
 
 Books that `kannada-ocr` trained or tuned on are left out, so the benchmark does not favor our own model. Degraded pages are chosen by measuring the scans, never by OCR output. [docs/data-card.md](docs/data-card.md) explains every choice and its limits, and `gold/books.json` lists every Wikisource book with proofread pages and why it is or is not used.
 
@@ -41,14 +41,14 @@ The kannadi normalization profile is in review ([openkannada/kannadi#50](https:/
 
 Both are summed over pages before dividing. Intervals are 95% percentile intervals from 2000 bootstrap resamples of whole books, since pages of 1 book share a typeface, a scan and a proofreader. Paired differences resample the same books for both systems.
 
-Scores are page level, so they include reading order and Wikisource conventions such as joined hyphenation and drop capitals typed on their own line. Every system pays the same cost for these.
+Scores are page level, so they include reading order and Wikisource conventions such as joined hyphenation and drop capitals typed on their own line. These costs differ by system: a system with its own layout analysis reads 2-column pages in order, while EasyOCR and IndicPhotoOCR return word boxes that `systems/layout.py` joins into lines for 1 column only.
 
 ## Reproduce
 
 ```sh
 uv sync --extra easyocr --extra surya --extra vlm
 ./scripts/indicphotoocr.sh               # IndicPhotoOCR's own environment
-uv run kocr-bench fetch                   # the 234 scans, checked against their SHA-256
+uv run kocr-bench fetch                   # the 229 scans, checked against their SHA-256
 uv run kocr-bench models                  # the 2 Tesseract models, checked
 ./scripts/run-local.sh                    # every local system, 1 at a time, with time limits
 uv run kocr-bench report                  # results/results.json and results/results.md

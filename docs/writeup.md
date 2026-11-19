@@ -6,11 +6,11 @@ Nobody publishes independent numbers on how well OCR reads printed Kannada, and 
 
 ## The test
 
-234 pages from 49 books on Kannada Wikisource, where volunteers have typed and checked each page against its scan. The books were printed from 1848 to 2024. We split them 3 ways:
+229 pages from 48 books on Kannada Wikisource, where volunteers have typed and checked each page against its scan. The books were printed from 1848 to 2024. We split them 3 ways:
 
 - **Modern print:** 70 pages from 11 books printed from 1955 to 2024.
 - **Old print:** 122 pages from 34 books printed from 1848 to 1948, set in letterpress with older typefaces and spellings.
-- **Degraded scans:** 42 pages whose scans are faded, discolored, low resolution or speckled, picked by measuring the images.
+- **Degraded scans:** 37 pages whose scans are faded, discolored, low resolution or speckled, picked by measuring the images.
 
 Every system reads the same scans. We compare each output with the volunteers' text and count the characters it gets wrong: the character error rate, or CER. 5% means about 1 wrong letter or sign in 20.
 
