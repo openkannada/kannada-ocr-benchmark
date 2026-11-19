@@ -1,0 +1,82 @@
+# SPDX-FileCopyrightText: 2026 The Open Kannada Authors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+import json
+import stat
+
+import pytest
+
+from kocr_bench.kannadi import kannadi_normalizer
+from kocr_bench.report import report, robustness
+
+PAGES = [
+    {"id": "0001", "subset": "old", "book": "A", "text": "ಕನ್ನಡ ನಾಡು ನುಡಿ"},
+    {"id": "0002", "subset": "modern", "book": "B", "text": "ಹೊಸ ಪುಸ್ತಕ ಇದು"},
+    {"id": "0003", "subset": "degraded", "book": "C", "text": "ಹಳೆಯ ಕಾಗದ"},
+]
+
+
+def write(tmp_path, outputs: dict[str, list[str]]):
+    gold = tmp_path / "gold"
+    gold.mkdir()
+    (gold / "pages.jsonl").write_text("\n".join(json.dumps(p, ensure_ascii=False) for p in PAGES) + "\n")
+    predictions = tmp_path / "results" / "predictions"
+    predictions.mkdir(parents=True)
+    for key, texts in outputs.items():
+        rows = [{"id": p["id"], "seconds": 1.0, "text": t} for p, t in zip(PAGES, texts, strict=True)]
+        (predictions / f"{key}.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows))
+    return gold, tmp_path / "results"
+
+
+def test_report_scores_complete_runs_and_lists_the_rest(tmp_path):
+    gold, results = write(
+        tmp_path,
+        {
+            "tesseract-kan-psm3": ["ಕನ್ನಡ ನಾದು ನುಡಿ", "ಹೊಸ ಪುಸ್ತಕ ಇದು", "ಹಳೆಯ ಕಾಗದ"],
+            "tesseract-kan_ft_ofl3-psm3": [p["text"] for p in PAGES],
+        },
+    )
+    (results / "predictions" / "easyocr.jsonl").write_text(
+        json.dumps({"id": "0001", "seconds": 1, "text": "ಕನ್ನಡ"}, ensure_ascii=False)
+    )
+    out = report(gold, results)
+    stock = out["systems"]["tesseract-kan-psm3"]
+    assert stock["status"] == "scored"
+    assert stock["subsets"]["old"]["cer"] == pytest.approx(1 / 15)
+    assert stock["subsets"]["modern"]["cer"] == 0
+    assert out["systems"]["tesseract-kan_ft_ofl3-psm3"]["subsets"]["all"]["cer"] == 0
+    assert out["systems"]["easyocr"]["status"].startswith("incomplete: 2 of 3")
+    assert out["systems"]["gemini"]["status"].startswith("pending")
+    diff = next(c for c in out["comparisons"] if c["subset"] == "old")
+    assert diff["cer_difference"] == pytest.approx(-1 / 15)
+    md = (results / "results.md").read_text()
+    assert "Not scored" in md and "Azure" in md
+    assert md.index("kan_ft_ofl3") < md.index("stock kan")
+
+
+def fake_kannadi(tmp_path, body: str):
+    path = tmp_path / "kannadi"
+    path.write_text("#!/bin/sh\n" + body + "\n")
+    path.chmod(path.stat().st_mode | stat.S_IEXEC)
+    return path
+
+
+def test_kannadi_normalizer_maps_each_text_through_1_call(tmp_path):
+    binary = fake_kannadi(tmp_path, "tr 'ಕ' 'ಗ'")
+    prepare = kannadi_normalizer(binary, ["ಕನ್ನಡ\nನಾಡು", "ಮನು-\nಷ್ಯ"])
+    assert prepare("ಕನ್ನಡ\nನಾಡು") == "ಗನ್ನಡ ನಾಡು"
+    assert prepare("ಮನು-\nಷ್ಯ") == "ಮನುಷ್ಯ"
+
+
+def test_robustness_ranks_under_both_normalizations(tmp_path, monkeypatch):
+    gold, results = write(
+        tmp_path,
+        {
+            "tesseract-kan-psm3": ["ಕನ್ನಡ ನಾದು ನುಡಿ", "ಹೊಸ ಪುಸ್ತಕ ಇದು", "ಹಳೆಯ ಕಾಗದ"],
+            "tesseract-kan_ft_ofl3-psm3": [p["text"] for p in PAGES],
+        },
+    )
+    out = robustness(gold, results, fake_kannadi(tmp_path, "cat"))
+    ft = out["systems"]["tesseract-kan_ft_ofl3-psm3"]["all"]
+    assert ft["rank_cer"] == ft["rank_cer_kannadi"] == 1
+    assert (results / "robustness-kannadi-canonical.json").exists()

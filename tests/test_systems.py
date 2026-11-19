@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 The Open Kannada Authors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+from pathlib import Path
+
+from kocr_bench.htmltext import html_text
+from kocr_bench.systems import registry
+from kocr_bench.systems.layout import Box, lines_from_boxes
+
+
+def test_boxes_become_lines_in_reading_order():
+    boxes = [
+        Box(200, 102, 300, 120, "ಎರಡು"),
+        Box(10, 100, 100, 118, "ಒಂದು"),
+        Box(10, 150, 100, 168, "ಮೂರು"),
+        Box(0, 0, 1, 1, " "),
+    ]
+    assert lines_from_boxes(boxes) == "ಒಂದು ಎರಡು\nಮೂರು"
+    assert lines_from_boxes([]) == ""
+
+
+def test_block_html_becomes_lines():
+    assert html_text("<p>ಒಂದು<br/>ಎರಡು</p><p><b>ಮೂರು</b></p>") == "ಒಂದು\nಎರಡು\nಮೂರು"
+
+
+def test_vendors_have_no_runner_until_approved():
+    systems = registry(Path("data/tessdata"))
+    vendors = [s for s in systems.values() if s.kind == "vendor"]
+    assert {s.key for s in vendors} == {"gemini", "google-document-ai", "sarvam-vision"}
+    assert all(s.load is None and s.details["status"].startswith("pending") for s in vendors)
+
+
+def test_both_tesseract_models_and_page_modes_are_registered():
+    keys = set(registry(Path("data/tessdata")))
+    for model in ("kan", "kan_ft_ofl3"):
+        for mode in (3, 4):
+            assert f"tesseract-{model}-psm{mode}" in keys
+
+
+def test_indicphotoocr_reply_becomes_lines():
+    from kocr_bench.systems.indicphoto import parse_reply
+
+    reply = 'KOCR-BENCH\t[[120, 10, 200, 30, "ಎರಡು"], [10, 12, 100, 30, "ಒಂದು"], [10, 60, 90, 80, "ಮೂರು"]]\n'
+    assert parse_reply(reply) == "ಒಂದು ಎರಡು\nಮೂರು"

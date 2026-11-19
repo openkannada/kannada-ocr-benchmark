@@ -1,0 +1,879 @@
+{
+ "books": [
+  {
+   "file": "27-Ghuntigalalli.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Dakshina Kannada Mangalore matthu Udupi.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Duurada Nakshhatra.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Elu Suthina Kote.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Hosa belaku.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "KELAVU SANNA KATHEGALU.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Kadaliya Karpoora.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Kannadigara Karma Kathe.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Kedage.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Khinnate banni nivarisoona.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Mahakhshatriya.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Naavu manushyare - Niranjana.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Rangammana Vathara.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Vimoochane.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಅನ್ನಪೂರ್ಣಾ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಉತ್ತರ ಕರ್ನಾಟಕದ ಜಾನಪದ ಕಥೆಗಳು.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಕುಕ್ಕಿಲ ಸಂಪುಟ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಜಾಗರ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ನವೋದಯ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ನಾಸ್ತಿಕ ಕೊಟ್ಟ ದೇವರು.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಪಾಲಿಗೆ ಬಂದ ಪಂಚಾಮೃತ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಮಾರುಮಾಲೆ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಮಿಂಚು.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಮುಡಿ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಯಕ್ಷ ಪ್ರಭಾಕರ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ರಂಗಣ್ಣನ ಕನಸಿನ ದಿನಗಳು.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ವಾಗರ್ಥ ಗೌರವ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ವಾಗರ್ಥ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ವೇಶ್ಯಾವಾಟಿಕೆಯ ಕಥೆ-ವ್ಯಥೆ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಶ್ರೀ ಬಸವಣ್ಣನವರ ದಿವ್ಯಜೀವನ.pdf",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಸಂತಾಪಕ.djvu",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "ಹಗಲಿರುಳು.djvu",
+   "reason": "kannada-ocr v0.2.0 (kan_ft_ofl3) trained on lines from this book"
+  },
+  {
+   "file": "Daaminii.pdf",
+   "reason": "kannada-ocr v0.2.0 chose its training checkpoint on lines from this book"
+  },
+  {
+   "file": "ಉಮರನ ಒಸಗೆ.djvu",
+   "reason": "kannada-ocr v0.2.0 chose its training checkpoint on lines from this book"
+  },
+  {
+   "file": "ಕೋಟಿ ಚೆನ್ನಯ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "reason": "kannada-ocr v0.2.0 chose its training checkpoint on lines from this book"
+  },
+  {
+   "file": "ಸುವರ್ಣಸುಂದರಿ.djvu",
+   "reason": "kannada-ocr v0.2.0 chose its training checkpoint on lines from this book"
+  },
+  {
+   "file": "ಸಂದೇಶದ ಕಥೆಗಳು.pdf",
+   "reason": "tagged public domain on Commons but printed in 2001, so the tag is probably wrong"
+  },
+  {
+   "file": "ಬೆಳಗಿದ ದೀಪಗಳು.pdf",
+   "reason": "no license found for the scan"
+  },
+  {
+   "file": "Yugaantara - Gokaak.pdf",
+   "reason": "tagged public domain on Commons, but V. K. Gokak died in 1992, so the scan may still be in copyright in India"
+  },
+  {
+   "file": "ಹಳ್ಳಿಯ ಚಿತ್ರಗಳು.djvu",
+   "reason": "tagged public domain on Commons, but Gorur Ramaswamy Iyengar died in 1991, so the scan may still be in copyright in India"
+  },
+  {
+   "file": "ರಮಾನಂದ.djvu",
+   "reason": "tagged public domain on Commons, but Nanjanagudu Tirumalamba died in 1982, so the scan may still be in copyright in India"
+  },
+  {
+   "file": "ಸುಶೀಲೆ.djvu",
+   "reason": "tagged public domain on Commons, but Nanjanagudu Tirumalamba died in 1982, so the scan may still be in copyright in India"
+  }
+ ],
+ "pages": [
+  {
+   "file": "Daaminii.pdf",
+   "page": 7
+  },
+  {
+   "file": "Daaminii.pdf",
+   "page": 10
+  },
+  {
+   "file": "Daaminii.pdf",
+   "page": 13
+  },
+  {
+   "file": "Daaminii.pdf",
+   "page": 16
+  },
+  {
+   "file": "Daaminii.pdf",
+   "page": 19
+  },
+  {
+   "file": "Daaminii.pdf",
+   "page": 22
+  },
+  {
+   "file": "Daaminii.pdf",
+   "page": 25
+  },
+  {
+   "file": "Daaminii.pdf",
+   "page": 28
+  },
+  {
+   "file": "Katha sangraha or Canarese selections prose Part VI Proverbs.djvu",
+   "page": 4
+  },
+  {
+   "file": "Katha sangraha or Canarese selections prose Part VI Proverbs.djvu",
+   "page": 6
+  },
+  {
+   "file": "Katha sangraha or Canarese selections prose Part VI Proverbs.djvu",
+   "page": 8
+  },
+  {
+   "file": "Katha sangraha or Canarese selections prose Part VI Proverbs.djvu",
+   "page": 10
+  },
+  {
+   "file": "Katha sangraha or Canarese selections prose Part VI Proverbs.djvu",
+   "page": 12
+  },
+  {
+   "file": "Katha sangraha or Canarese selections prose Part VI Proverbs.djvu",
+   "page": 14
+  },
+  {
+   "file": "Katha sangraha or Canarese selections prose Part VI Proverbs.djvu",
+   "page": 16
+  },
+  {
+   "file": "Katha sangraha or Canarese selections prose Part VI Proverbs.djvu",
+   "page": 18
+  },
+  {
+   "file": "Yugaantara - Gokaak.pdf",
+   "page": 11
+  },
+  {
+   "file": "Yugaantara - Gokaak.pdf",
+   "page": 23
+  },
+  {
+   "file": "Yugaantara - Gokaak.pdf",
+   "page": 35
+  },
+  {
+   "file": "Yugaantara - Gokaak.pdf",
+   "page": 46
+  },
+  {
+   "file": "Yugaantara - Gokaak.pdf",
+   "page": 58
+  },
+  {
+   "file": "Yugaantara - Gokaak.pdf",
+   "page": 69
+  },
+  {
+   "file": "Yugaantara - Gokaak.pdf",
+   "page": 81
+  },
+  {
+   "file": "Yugaantara - Gokaak.pdf",
+   "page": 93
+  },
+  {
+   "file": "ಇಂದ್ರವಜ್ರ.djvu",
+   "page": 13
+  },
+  {
+   "file": "ಇಂದ್ರವಜ್ರ.djvu",
+   "page": 21
+  },
+  {
+   "file": "ಇಂದ್ರವಜ್ರ.djvu",
+   "page": 29
+  },
+  {
+   "file": "ಇಂದ್ರವಜ್ರ.djvu",
+   "page": 37
+  },
+  {
+   "file": "ಇಂದ್ರವಜ್ರ.djvu",
+   "page": 46
+  },
+  {
+   "file": "ಇಂದ್ರವಜ್ರ.djvu",
+   "page": 54
+  },
+  {
+   "file": "ಇಂದ್ರವಜ್ರ.djvu",
+   "page": 62
+  },
+  {
+   "file": "ಇಂದ್ರವಜ್ರ.djvu",
+   "page": 70
+  },
+  {
+   "file": "ಉಮರನ ಒಸಗೆ.djvu",
+   "page": 12
+  },
+  {
+   "file": "ಉಮರನ ಒಸಗೆ.djvu",
+   "page": 18
+  },
+  {
+   "file": "ಉಮರನ ಒಸಗೆ.djvu",
+   "page": 26
+  },
+  {
+   "file": "ಉಮರನ ಒಸಗೆ.djvu",
+   "page": 33
+  },
+  {
+   "file": "ಉಮರನ ಒಸಗೆ.djvu",
+   "page": 39
+  },
+  {
+   "file": "ಉಮರನ ಒಸಗೆ.djvu",
+   "page": 46
+  },
+  {
+   "file": "ಉಮರನ ಒಸಗೆ.djvu",
+   "page": 53
+  },
+  {
+   "file": "ಉಮರನ ಒಸಗೆ.djvu",
+   "page": 59
+  },
+  {
+   "file": "ಐತಿಹಾಸಿಕ ಕಥಾವಳಿ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 11
+  },
+  {
+   "file": "ಐತಿಹಾಸಿಕ ಕಥಾವಳಿ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 19
+  },
+  {
+   "file": "ಐತಿಹಾಸಿಕ ಕಥಾವಳಿ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 27
+  },
+  {
+   "file": "ಐತಿಹಾಸಿಕ ಕಥಾವಳಿ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 35
+  },
+  {
+   "file": "ಐತಿಹಾಸಿಕ ಕಥಾವಳಿ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 44
+  },
+  {
+   "file": "ಐತಿಹಾಸಿಕ ಕಥಾವಳಿ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 52
+  },
+  {
+   "file": "ಐತಿಹಾಸಿಕ ಕಥಾವಳಿ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 60
+  },
+  {
+   "file": "ಐತಿಹಾಸಿಕ ಕಥಾವಳಿ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 68
+  },
+  {
+   "file": "ಕನ್ನಡದ ಬಾವುಟ.djvu",
+   "page": 26
+  },
+  {
+   "file": "ಕನ್ನಡದ ಬಾವುಟ.djvu",
+   "page": 48
+  },
+  {
+   "file": "ಕನ್ನಡದ ಬಾವುಟ.djvu",
+   "page": 70
+  },
+  {
+   "file": "ಕನ್ನಡದ ಬಾವುಟ.djvu",
+   "page": 89
+  },
+  {
+   "file": "ಕನ್ನಡದ ಬಾವುಟ.djvu",
+   "page": 112
+  },
+  {
+   "file": "ಕನ್ನಡದ ಬಾವುಟ.djvu",
+   "page": 131
+  },
+  {
+   "file": "ಕನ್ನಡದ ಬಾವುಟ.djvu",
+   "page": 150
+  },
+  {
+   "file": "ಕನ್ನಡದ ಬಾವುಟ.djvu",
+   "page": 171
+  },
+  {
+   "file": "ಕರ್ನಾಟಕ ಗತವೈಭವ.djvu",
+   "page": 30
+  },
+  {
+   "file": "ಕರ್ನಾಟಕ ಗತವೈಭವ.djvu",
+   "page": 52
+  },
+  {
+   "file": "ಕರ್ನಾಟಕ ಗತವೈಭವ.djvu",
+   "page": 74
+  },
+  {
+   "file": "ಕರ್ನಾಟಕ ಗತವೈಭವ.djvu",
+   "page": 97
+  },
+  {
+   "file": "ಕರ್ನಾಟಕ ಗತವೈಭವ.djvu",
+   "page": 118
+  },
+  {
+   "file": "ಕರ್ನಾಟಕ ಗತವೈಭವ.djvu",
+   "page": 142
+  },
+  {
+   "file": "ಕರ್ನಾಟಕ ಗತವೈಭವ.djvu",
+   "page": 164
+  },
+  {
+   "file": "ಕರ್ನಾಟಕ ಗತವೈಭವ.djvu",
+   "page": 186
+  },
+  {
+   "file": "ಕೋಟಿ ಚೆನ್ನಯ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 11
+  },
+  {
+   "file": "ಕೋಟಿ ಚೆನ್ನಯ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 19
+  },
+  {
+   "file": "ಕೋಟಿ ಚೆನ್ನಯ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 27
+  },
+  {
+   "file": "ಕೋಟಿ ಚೆನ್ನಯ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 35
+  },
+  {
+   "file": "ಕೋಟಿ ಚೆನ್ನಯ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 42
+  },
+  {
+   "file": "ಕೋಟಿ ಚೆನ್ನಯ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 50
+  },
+  {
+   "file": "ಕೋಟಿ ಚೆನ್ನಯ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 58
+  },
+  {
+   "file": "ಕೋಟಿ ಚೆನ್ನಯ-ಪಂಜೆ ಮಂಗೇಶರಾವ್.pdf",
+   "page": 66
+  },
+  {
+   "file": "ಚಂದ್ರಮತಿ.djvu",
+   "page": 14
+  },
+  {
+   "file": "ಚಂದ್ರಮತಿ.djvu",
+   "page": 23
+  },
+  {
+   "file": "ಚಂದ್ರಮತಿ.djvu",
+   "page": 33
+  },
+  {
+   "file": "ಚಂದ್ರಮತಿ.djvu",
+   "page": 42
+  },
+  {
+   "file": "ಚಂದ್ರಮತಿ.djvu",
+   "page": 51
+  },
+  {
+   "file": "ಚಂದ್ರಮತಿ.djvu",
+   "page": 60
+  },
+  {
+   "file": "ಚಂದ್ರಮತಿ.djvu",
+   "page": 70
+  },
+  {
+   "file": "ಚಂದ್ರಮತಿ.djvu",
+   "page": 79
+  },
+  {
+   "file": "ಚೆಲುವು.djvu",
+   "page": 14
+  },
+  {
+   "file": "ಚೆಲುವು.djvu",
+   "page": 22
+  },
+  {
+   "file": "ಚೆಲುವು.djvu",
+   "page": 30
+  },
+  {
+   "file": "ಚೆಲುವು.djvu",
+   "page": 38
+  },
+  {
+   "file": "ಚೆಲುವು.djvu",
+   "page": 46
+  },
+  {
+   "file": "ಚೆಲುವು.djvu",
+   "page": 54
+  },
+  {
+   "file": "ಚೆಲುವು.djvu",
+   "page": 62
+  },
+  {
+   "file": "ಚೆಲುವು.djvu",
+   "page": 70
+  },
+  {
+   "file": "ಪರಂತಪ ವಿಜಯ ೨.djvu",
+   "page": 21
+  },
+  {
+   "file": "ಪರಂತಪ ವಿಜಯ ೨.djvu",
+   "page": 37
+  },
+  {
+   "file": "ಪರಂತಪ ವಿಜಯ ೨.djvu",
+   "page": 53
+  },
+  {
+   "file": "ಪರಂತಪ ವಿಜಯ ೨.djvu",
+   "page": 69
+  },
+  {
+   "file": "ಪರಂತಪ ವಿಜಯ ೨.djvu",
+   "page": 85
+  },
+  {
+   "file": "ಪರಂತಪ ವಿಜಯ ೨.djvu",
+   "page": 101
+  },
+  {
+   "file": "ಪರಂತಪ ವಿಜಯ ೨.djvu",
+   "page": 117
+  },
+  {
+   "file": "ಪರಂತಪ ವಿಜಯ ೨.djvu",
+   "page": 133
+  },
+  {
+   "file": "ಪೊನ್ನಮ್ಮ-ಗೌರಮ್ಮ.pdf",
+   "page": 5
+  },
+  {
+   "file": "ಪೊನ್ನಮ್ಮ-ಗೌರಮ್ಮ.pdf",
+   "page": 8
+  },
+  {
+   "file": "ಪೊನ್ನಮ್ಮ-ಗೌರಮ್ಮ.pdf",
+   "page": 10
+  },
+  {
+   "file": "ಪೊನ್ನಮ್ಮ-ಗೌರಮ್ಮ.pdf",
+   "page": 12
+  },
+  {
+   "file": "ಪೊನ್ನಮ್ಮ-ಗೌರಮ್ಮ.pdf",
+   "page": 13
+  },
+  {
+   "file": "ಪೊನ್ನಮ್ಮ-ಗೌರಮ್ಮ.pdf",
+   "page": 15
+  },
+  {
+   "file": "ಪೊನ್ನಮ್ಮ-ಗೌರಮ್ಮ.pdf",
+   "page": 19
+  },
+  {
+   "file": "ಪೊನ್ನಮ್ಮ-ಗೌರಮ್ಮ.pdf",
+   "page": 22
+  },
+  {
+   "file": "ಭವತೀ ಕಾತ್ಯಾಯನೀ.djvu",
+   "page": 12
+  },
+  {
+   "file": "ಭವತೀ ಕಾತ್ಯಾಯನೀ.djvu",
+   "page": 20
+  },
+  {
+   "file": "ಭವತೀ ಕಾತ್ಯಾಯನೀ.djvu",
+   "page": 28
+  },
+  {
+   "file": "ಭವತೀ ಕಾತ್ಯಾಯನೀ.djvu",
+   "page": 36
+  },
+  {
+   "file": "ಭವತೀ ಕಾತ್ಯಾಯನೀ.djvu",
+   "page": 43
+  },
+  {
+   "file": "ಭವತೀ ಕಾತ್ಯಾಯನೀ.djvu",
+   "page": 51
+  },
+  {
+   "file": "ಭವತೀ ಕಾತ್ಯಾಯನೀ.djvu",
+   "page": 59
+  },
+  {
+   "file": "ಭವತೀ ಕಾತ್ಯಾಯನೀ.djvu",
+   "page": 67
+  },
+  {
+   "file": "ಯುಗಳಾಂಗುರೀಯ.djvu",
+   "page": 9
+  },
+  {
+   "file": "ಯುಗಳಾಂಗುರೀಯ.djvu",
+   "page": 13
+  },
+  {
+   "file": "ಯುಗಳಾಂಗುರೀಯ.djvu",
+   "page": 17
+  },
+  {
+   "file": "ಯುಗಳಾಂಗುರೀಯ.djvu",
+   "page": 20
+  },
+  {
+   "file": "ಯುಗಳಾಂಗುರೀಯ.djvu",
+   "page": 24
+  },
+  {
+   "file": "ಯುಗಳಾಂಗುರೀಯ.djvu",
+   "page": 27
+  },
+  {
+   "file": "ಯುಗಳಾಂಗುರೀಯ.djvu",
+   "page": 31
+  },
+  {
+   "file": "ಯುಗಳಾಂಗುರೀಯ.djvu",
+   "page": 35
+  },
+  {
+   "file": "ರಮಾನಂದ.djvu",
+   "page": 22
+  },
+  {
+   "file": "ರಮಾನಂದ.djvu",
+   "page": 38
+  },
+  {
+   "file": "ರಮಾನಂದ.djvu",
+   "page": 53
+  },
+  {
+   "file": "ರಮಾನಂದ.djvu",
+   "page": 68
+  },
+  {
+   "file": "ರಮಾನಂದ.djvu",
+   "page": 84
+  },
+  {
+   "file": "ರಮಾನಂದ.djvu",
+   "page": 99
+  },
+  {
+   "file": "ರಮಾನಂದ.djvu",
+   "page": 114
+  },
+  {
+   "file": "ರಮಾನಂದ.djvu",
+   "page": 130
+  },
+  {
+   "file": "ಶ್ರೀರಾಮಕೃಷ್ಣ ಪರಮಹಂಸರ ಚರಿತ್ರೆ.djvu",
+   "page": 21
+  },
+  {
+   "file": "ಶ್ರೀರಾಮಕೃಷ್ಣ ಪರಮಹಂಸರ ಚರಿತ್ರೆ.djvu",
+   "page": 35
+  },
+  {
+   "file": "ಶ್ರೀರಾಮಕೃಷ್ಣ ಪರಮಹಂಸರ ಚರಿತ್ರೆ.djvu",
+   "page": 48
+  },
+  {
+   "file": "ಶ್ರೀರಾಮಕೃಷ್ಣ ಪರಮಹಂಸರ ಚರಿತ್ರೆ.djvu",
+   "page": 61
+  },
+  {
+   "file": "ಶ್ರೀರಾಮಕೃಷ್ಣ ಪರಮಹಂಸರ ಚರಿತ್ರೆ.djvu",
+   "page": 75
+  },
+  {
+   "file": "ಶ್ರೀರಾಮಕೃಷ್ಣ ಪರಮಹಂಸರ ಚರಿತ್ರೆ.djvu",
+   "page": 88
+  },
+  {
+   "file": "ಶ್ರೀರಾಮಕೃಷ್ಣ ಪರಮಹಂಸರ ಚರಿತ್ರೆ.djvu",
+   "page": 101
+  },
+  {
+   "file": "ಶ್ರೀರಾಮಕೃಷ್ಣ ಪರಮಹಂಸರ ಚರಿತ್ರೆ.djvu",
+   "page": 115
+  },
+  {
+   "file": "ಸುವರ್ಣಸುಂದರಿ.djvu",
+   "page": 7
+  },
+  {
+   "file": "ಸುವರ್ಣಸುಂದರಿ.djvu",
+   "page": 10
+  },
+  {
+   "file": "ಸುವರ್ಣಸುಂದರಿ.djvu",
+   "page": 12
+  },
+  {
+   "file": "ಸುವರ್ಣಸುಂದರಿ.djvu",
+   "page": 15
+  },
+  {
+   "file": "ಸುವರ್ಣಸುಂದರಿ.djvu",
+   "page": 18
+  },
+  {
+   "file": "ಸುವರ್ಣಸುಂದರಿ.djvu",
+   "page": 21
+  },
+  {
+   "file": "ಸುವರ್ಣಸುಂದರಿ.djvu",
+   "page": 23
+  },
+  {
+   "file": "ಸುವರ್ಣಸುಂದರಿ.djvu",
+   "page": 26
+  },
+  {
+   "file": "ಸುಶೀಲೆ.djvu",
+   "page": 10
+  },
+  {
+   "file": "ಸುಶೀಲೆ.djvu",
+   "page": 19
+  },
+  {
+   "file": "ಸುಶೀಲೆ.djvu",
+   "page": 28
+  },
+  {
+   "file": "ಸುಶೀಲೆ.djvu",
+   "page": 37
+  },
+  {
+   "file": "ಸುಶೀಲೆ.djvu",
+   "page": 46
+  },
+  {
+   "file": "ಸುಶೀಲೆ.djvu",
+   "page": 55
+  },
+  {
+   "file": "ಸುಶೀಲೆ.djvu",
+   "page": 64
+  },
+  {
+   "file": "ಸುಶೀಲೆ.djvu",
+   "page": 73
+  },
+  {
+   "file": "ಸೃಷ್ಟಿವ್ಯಾಪಾರಗಳ ನಿರೀಕ್ಷಣೆ.djvu",
+   "page": 14
+  },
+  {
+   "file": "ಸೃಷ್ಟಿವ್ಯಾಪಾರಗಳ ನಿರೀಕ್ಷಣೆ.djvu",
+   "page": 24
+  },
+  {
+   "file": "ಸೃಷ್ಟಿವ್ಯಾಪಾರಗಳ ನಿರೀಕ್ಷಣೆ.djvu",
+   "page": 33
+  },
+  {
+   "file": "ಸೃಷ್ಟಿವ್ಯಾಪಾರಗಳ ನಿರೀಕ್ಷಣೆ.djvu",
+   "page": 43
+  },
+  {
+   "file": "ಸೃಷ್ಟಿವ್ಯಾಪಾರಗಳ ನಿರೀಕ್ಷಣೆ.djvu",
+   "page": 52
+  },
+  {
+   "file": "ಸೃಷ್ಟಿವ್ಯಾಪಾರಗಳ ನಿರೀಕ್ಷಣೆ.djvu",
+   "page": 63
+  },
+  {
+   "file": "ಸೃಷ್ಟಿವ್ಯಾಪಾರಗಳ ನಿರೀಕ್ಷಣೆ.djvu",
+   "page": 72
+  },
+  {
+   "file": "ಸೃಷ್ಟಿವ್ಯಾಪಾರಗಳ ನಿರೀಕ್ಷಣೆ.djvu",
+   "page": 82
+  },
+  {
+   "file": "ಹಳ್ಳಿಯ ಚಿತ್ರಗಳು.djvu",
+   "page": 21
+  },
+  {
+   "file": "ಹಳ್ಳಿಯ ಚಿತ್ರಗಳು.djvu",
+   "page": 38
+  },
+  {
+   "file": "ಹಳ್ಳಿಯ ಚಿತ್ರಗಳು.djvu",
+   "page": 55
+  },
+  {
+   "file": "ಹಳ್ಳಿಯ ಚಿತ್ರಗಳು.djvu",
+   "page": 72
+  },
+  {
+   "file": "ಹಳ್ಳಿಯ ಚಿತ್ರಗಳು.djvu",
+   "page": 88
+  },
+  {
+   "file": "ಹಳ್ಳಿಯ ಚಿತ್ರಗಳು.djvu",
+   "page": 105
+  },
+  {
+   "file": "ಹಳ್ಳಿಯ ಚಿತ್ರಗಳು.djvu",
+   "page": 122
+  },
+  {
+   "file": "ಹಳ್ಳಿಯ ಚಿತ್ರಗಳು.djvu",
+   "page": 139
+  },
+  {
+   "file": "ಹೂಬಿಸಿಲು-ಶ್ಯಾಮಲಾದೇವಿ.pdf",
+   "page": 19
+  },
+  {
+   "file": "ಹೂಬಿಸಿಲು-ಶ್ಯಾಮಲಾದೇವಿ.pdf",
+   "page": 33
+  },
+  {
+   "file": "ಹೂಬಿಸಿಲು-ಶ್ಯಾಮಲಾದೇವಿ.pdf",
+   "page": 47
+  },
+  {
+   "file": "ಹೂಬಿಸಿಲು-ಶ್ಯಾಮಲಾದೇವಿ.pdf",
+   "page": 61
+  },
+  {
+   "file": "ಹೂಬಿಸಿಲು-ಶ್ಯಾಮಲಾದೇವಿ.pdf",
+   "page": 74
+  },
+  {
+   "file": "ಹೂಬಿಸಿಲು-ಶ್ಯಾಮಲಾದೇವಿ.pdf",
+   "page": 88
+  },
+  {
+   "file": "ಹೂಬಿಸಿಲು-ಶ್ಯಾಮಲಾದೇವಿ.pdf",
+   "page": 102
+  },
+  {
+   "file": "ಹೂಬಿಸಿಲು-ಶ್ಯಾಮಲಾದೇವಿ.pdf",
+   "page": 116
+  }
+ ],
+ "pages_reason": "already in kannada-ocr's wikisource-old evaluation set; kept out so the 2 sets do not overlap"
+}
