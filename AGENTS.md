@@ -60,7 +60,7 @@ docs/
 - Every system runs on the same scans, with its own default settings unless the README says otherwise.
 - Pin every external input: a SHA-256 for models and scans, a revision for Wikisource text and Hugging Face files.
 - No paid API call without approved spend. Vendors stay `pending` in `systems/vendors.py` until then.
-- Run 1 model at a time, under a hard time limit, and delete a model's cache when its run is scored.
+- Run every model through the machine's heavy-job lock and under a hard time limit: at most 2 at once, never 2 on the GPU. Delete a model's cache when its run is scored.
 - Commit predictions with the code that scored them; CI recomputes `results/` and fails on any difference.
 - Every behavior change gets a test. For each new rule, remove it, confirm a test fails, then restore it.
 - Comments only for what the code cannot say.

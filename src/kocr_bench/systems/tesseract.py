@@ -22,6 +22,13 @@ MODELS = {
         "license": "Apache-2.0",
         "label": "Tesseract, stock kan (tessdata_best)",
     },
+    "kan_tessdata": {
+        "sha256": "4d12e444d7b895cd8056b0ff3b56e2a94e3e6bb3a1d1bc205cb33b99cfe89551",
+        "url": "https://github.com/tesseract-ocr/tessdata/raw/"
+        "8e7c7ae5fa030ff24c36bd5c33be39fed1997efd/kan.traineddata",
+        "license": "Apache-2.0",
+        "label": "Tesseract, stock kan (tessdata, the default install)",
+    },
     "kan_ft_ofl3": {
         "sha256": "a4fc2be41bda405b792dcdf50c9a9ec84a64f241e997a52dedf108d93ee5a922",
         "url": "https://github.com/openkannada/kannada-ocr/releases/download/v0.2.0/kan_ft_ofl3.traineddata",

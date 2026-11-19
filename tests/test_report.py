@@ -53,7 +53,7 @@ def test_report_scores_complete_runs_and_lists_the_rest(tmp_path):
     diff = next(c for c in out["comparisons"] if c["subset"] == "old")
     assert diff["cer_difference"] == pytest.approx(-1 / 15)
     md = (results / "results.md").read_text()
-    assert "Not scored" in md and "Azure" in md
+    assert "Not scored" in md and "Azure" in md and "tesseract-training-kannada" in md
     assert md.index("kan_ft_ofl3") < md.index("stock kan")
 
 

@@ -62,3 +62,42 @@ UNSUPPORTED = [
         checked="2026-11-19",
     ),
 ]
+
+
+@dataclass(frozen=True)
+class OtherWork:
+    name: str
+    status: str
+    source: str
+    checked: str
+
+
+OTHER_WORK = [
+    OtherWork(
+        name="Sanchaya OCR web tool (sanchaya/ocrsanchaya, MIT)",
+        status="Runs tesseract.js 2.0.0-alpha.13 in the browser with the kan model from "
+        "tessdata.projectnaptha.com/4.0.0, which is byte for byte the kan model of tesseract-ocr/tessdata. "
+        "That model is scored here as tesseract-kan_tessdata, with Tesseract 5.5.4.",
+        source="https://github.com/sanchaya/ocrsanchaya",
+        checked="2026-11-19",
+    ),
+    OtherWork(
+        name="Sanchaya Tesseract training (sanchaya/tesseract-training-kannada, Apache-2.0)",
+        status="No released model: its tessdata_best folder holds only a placeholder file, so there is "
+        "nothing to score.",
+        source="https://github.com/sanchaya/tesseract-training-kannada",
+        checked="2026-11-19",
+    ),
+    OtherWork(
+        name="Tesseract contributed models (sanchaya/tessdata_contrib, Apache-2.0)",
+        status="No Kannada model.",
+        source="https://github.com/sanchaya/tessdata_contrib",
+        checked="2026-11-19",
+    ),
+    OtherWork(
+        name="IndicOCR (bodhan-ai/indic-ocr)",
+        status="Gated behind a custom license on Hugging Face; not scored until the license is accepted.",
+        source="https://huggingface.co/bodhan-ai/indic-ocr",
+        checked="2026-11-19",
+    ),
+]

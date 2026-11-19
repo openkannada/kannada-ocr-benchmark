@@ -70,3 +70,13 @@ Then each book gives at most 8 modern, 4 old and 8 degraded pages, spread throug
 - **Layout is part of the score.** Scores are page level, so reading order counts. Systems differ here: Tesseract's page mode 3 against mode 4 moves its degraded-page CER by about 3 points. EasyOCR and IndicPhotoOCR return word boxes, which `systems/layout.py` joins into lines for 1 column only, so a 2-column page or a 2-page spread costs them more than a system with its own layout analysis.
 - **License tags were taken from Commons.** Apart from the exclusions above, author death dates were not checked.
 - **No handwriting, no tables, no born-digital PDFs.**
+
+## Sources considered and not used
+
+- **MILE-IISc page images.** No license is stated, so they stay out.
+- **Servants of Knowledge scans digitized with Sanchaya.** They are on the Internet Archive: 89,779 items, 13,735 tagged Kannada. On a 3,000-item sample, most have no license or a non-commercial one, and none comes with proofread text, so the gold set stays on Wikisource.
+
+## Next steps noted, not done here
+
+- **Old-print training data.** Sanchaya's revival fonts (`karnata-f-kittel-font`, `karnata-german-mission-press-typeface`, `karnata-wesleyan-mission-press-typeface`, `karnata-sharada-press-typeface`) are a likely source of synthetic old-print lines for `kannada-ocr`. Check each font's license first.
+- **Upstream contribution.** `tessdata_contrib` has no Kannada model; it is the route for offering `kan_ft_ofl3` to Tesseract users, as an Odia model was.

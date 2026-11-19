@@ -13,7 +13,7 @@ from .metrics import PageScore, bootstrap, cer, paired_difference, score_page, w
 from .normalize import NAME as NORMALIZATION
 from .run import load_predictions
 from .systems import registry
-from .systems.vendors import UNSUPPORTED
+from .systems.vendors import OTHER_WORK, UNSUPPORTED
 
 SUBSETS = ("modern", "old", "degraded", "all")
 COMPARISONS = (
@@ -90,6 +90,7 @@ def report(gold: Path, results: Path) -> dict:
                     }
                 )
     out["unsupported"] = [u.__dict__ for u in UNSUPPORTED]
+    out["other_work"] = [w.__dict__ for w in OTHER_WORK]
     results.mkdir(parents=True, exist_ok=True)
     (results / "results.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
@@ -161,6 +162,14 @@ def markdown(out: dict, pages: list[dict]) -> str:
         "|---|---|---|---|",
     ]
     lines += [f"| {u['name']} | {u['fact']} | {u['source']} | {u['checked']} |" for u in out["unsupported"]]
+    lines += [
+        "",
+        "## Other Kannada OCR work",
+        "",
+        "| Project | Status | Source | Checked |",
+        "|---|---|---|---|",
+    ]
+    lines += [f"| {w['name']} | {w['status']} | {w['source']} | {w['checked']} |" for w in out["other_work"]]
     return "\n".join(lines) + "\n"
 
 
