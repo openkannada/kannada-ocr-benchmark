@@ -56,6 +56,12 @@ def test_page_problems():
     assert page_problem("English text only " * 30, tables=0) == "under 80% Kannada letters"
     assert page_problem(body + "ಕಚ್ಛವಾ೩ರವ ಗಳc", tables=0) == "reference looks unproofread"
     assert page_problem(body + "೧೮೭೨ನೆಯ ||೨|| ಹಿಂಗss ಬ೦ದರು", tables=0) == ""
+    assert page_problem(body + "ఎల్లే", tables=0) == "reference has letters of another Indic script"
+    assert page_problem(body + "அ", tables=0) == "reference has letters of another Indic script"
+    assert page_problem(body + "ಗತಃ। ತಾ॥", tables=0) == ""
+    for tag in ("ಸಾಲು<br/", "</poem>", "<\\p>", "{{gap}}", "&lt;pages"):
+        assert page_problem(body + tag, tables=0) == "reference has wiki markup", tag
+    assert page_problem(body + "ವರುಣ < ಹಂಸ", tables=0) == ""
 
 
 def test_degraded_rule_and_subsets():

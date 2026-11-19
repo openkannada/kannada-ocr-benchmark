@@ -23,11 +23,16 @@ def predictions_path(results: Path, key: str) -> Path:
     return results / "predictions" / f"{key}.jsonl"
 
 
-def load_predictions(results: Path, key: str) -> dict[str, dict]:
+def load_predictions(results: Path, key: str, pages: list[dict]) -> dict[str, dict]:
+    """The latest output for each gold page that was read from that page's current scan.
+
+    An output from a scan with another SHA-256 is stale and left out, so it is run again."""
     path = predictions_path(results, key)
     if not path.exists():
         return {}
-    return {row["id"]: row for row in map(json.loads, path.open(encoding="utf-8"))}
+    scans = {p["id"]: p["image_sha256"] for p in pages}
+    rows = {row["id"]: row for row in map(json.loads, path.open(encoding="utf-8"))}
+    return {i: row for i, row in rows.items() if i in scans and row.get("image_sha256") == scans[i]}
 
 
 def run(key: str, tessdata: Path, limit: int | None = None) -> None:
@@ -38,28 +43,35 @@ def run(key: str, tessdata: Path, limit: int | None = None) -> None:
     if limit:
         pages = pages[:limit]
     images = goldset.fetch(client(), pages, DATA / "images")
-    done = load_predictions(RESULTS, key)
+    done = load_predictions(RESULTS, key, pages)
     todo = [p for p in pages if p["id"] not in done]
     if not todo:
         return
     recognize = system.load()
     path = predictions_path(RESULTS, key)
     path.parent.mkdir(parents=True, exist_ok=True)
-    meta = {
-        "system": key,
-        "label": system.label,
-        "license": system.license,
-        **system.details,
-        "machine": f"{platform.system()} {platform.release()} {platform.machine()}",
-        "python": platform.python_version(),
-        "started": datetime.now(UTC).isoformat(timespec="seconds"),
-        **getattr(recognize, "details", {}),
-    }
-    (path.with_suffix(".meta.json")).write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+    meta_path = path.with_suffix(".meta.json")
+    runs = json.loads(meta_path.read_text(encoding="utf-8")).get("runs", []) if meta_path.exists() else []
+    runs.append(
+        {
+            "started": datetime.now(UTC).isoformat(timespec="seconds"),
+            "pages": len(todo),
+            "machine": f"{platform.system()} {platform.release()} {platform.machine()}",
+            "python": platform.python_version(),
+            **getattr(recognize, "details", {}),
+        }
+    )
+    meta = {"system": key, "label": system.label, "license": system.license, **system.details, "runs": runs}
+    meta_path.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     with path.open("a", encoding="utf-8") as f:
         for page in todo:
             start = time.monotonic()
             text = recognize(images[page["id"]])
-            row = {"id": page["id"], "seconds": round(time.monotonic() - start, 2), "text": text}
+            row = {
+                "id": page["id"],
+                "image_sha256": page["image_sha256"],
+                "seconds": round(time.monotonic() - start, 2),
+                "text": text,
+            }
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
             f.flush()

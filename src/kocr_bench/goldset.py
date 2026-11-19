@@ -88,6 +88,14 @@ or a Latin letter touching Kannada. Latin s is allowed, since proofreaders type 
 avagraha. Raw OCR left in a page shows up as these."""
 
 
+OTHER_INDIC = re.compile(r"[\u0900-\u0963\u0966-\u0c7f\u0d00-\u0dff]")
+"""Letters of Indic scripts other than Kannada, left by the OCR that seeded a page. The
+Devanagari dandas (U+0964, U+0965) are allowed, since Kannada text uses them."""
+MARKUP = re.compile(r"<\\?/?[A-Za-z]|\{\{|\}\}|&lt;|&gt;")
+"""Wiki or HTML tags typed into the text, such as <br/ or </poem>. A bare < is allowed, since
+some books print it."""
+
+
 def reference_noise(text: str) -> float:
     """Share of Kannada words in the reference with an unproofread spelling."""
     words = [w for w in normalize(text).split() if KANNADA_LETTER.search(w)]
@@ -105,6 +113,10 @@ def page_problem(text: str, tables: int) -> str:
         return "under 80% Kannada letters"
     if reference_noise(text) > 0.01:
         return "reference looks unproofread"
+    if OTHER_INDIC.search(text):
+        return "reference has letters of another Indic script"
+    if MARKUP.search(text):
+        return "reference has wiki markup"
     return ""
 
 

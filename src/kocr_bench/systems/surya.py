@@ -13,7 +13,8 @@ from . import System
 
 MODEL_DIR = Path(os.environ.get("KOCR_BENCH_MODELS", "data/models")).resolve() / "hf"
 REPO = "datalab-to/surya-ocr-2.5-gguf"
-REVISION = "main"
+REVISION = "eb78671ae9af9bdddfac2e25507c55337b6098e2"
+MMPROJ_FILE = "surya-2.5-mmproj.gguf"
 MODEL_FILE = "surya-2.5-Q8_0.gguf"
 """The 8-bit file, 0.63 GB against 1.18 GB, to stay within this machine's disk budget."""
 
@@ -22,11 +23,13 @@ class Surya:
     def __init__(self) -> None:
         os.environ.setdefault("HF_HUB_CACHE", str(MODEL_DIR))
         os.environ.setdefault("SURYA_INFERENCE_BACKEND", "llamacpp")
-        os.environ.setdefault("SURYA_GGUF_MODEL_FILE", MODEL_FILE)
-        from huggingface_hub import model_info
+        from huggingface_hub import hf_hub_download
+
+        for variable, file in (("MODEL", MODEL_FILE), ("MMPROJ", MMPROJ_FILE)):
+            path = hf_hub_download(REPO, file, revision=REVISION)
+            os.environ.setdefault(f"SURYA_GGUF_LOCAL_{variable}_PATH", path)
         from surya import RecognitionPredictor, SuryaInferenceManager
 
-        self.details = {"model_revision": model_info(REPO, revision=REVISION).sha or ""}
         self.manager = SuryaInferenceManager()
         self.predict = RecognitionPredictor(self.manager)
 
@@ -47,6 +50,7 @@ SYSTEM = System(
         "package": "surya-ocr==0.24.0",
         "model": REPO,
         "model_file": MODEL_FILE,
+        "model_revision": REVISION,
         "backend": "llama.cpp llama-server",
     },
     load=Surya,

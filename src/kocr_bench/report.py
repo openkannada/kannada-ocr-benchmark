@@ -53,7 +53,7 @@ def report(gold: Path, results: Path) -> dict:
     out: dict = {"normalization": NORMALIZATION, "pages": len(pages), "systems": {}, "comparisons": []}
     page_scores: dict[str, list[PageScore]] = {}
     for key, system in systems.items():
-        predictions = load_predictions(results, key)
+        predictions = load_predictions(results, key, pages)
         entry: dict = {"label": system.label, "kind": system.kind, "license": system.license}
         missing = [p["id"] for p in pages if p["id"] not in predictions]
         if not predictions:
@@ -173,7 +173,7 @@ def robustness(gold: Path, results: Path, binary: Path, form: str = "canonical")
     systems = registry(Path("data/tessdata"))
     complete = {}
     for key in systems:
-        predictions = load_predictions(results, key)
+        predictions = load_predictions(results, key, pages)
         if predictions and all(p["id"] in predictions for p in pages):
             complete[key] = predictions
     texts = [p["text"] for p in pages] + [pr[p["id"]]["text"] for pr in complete.values() for p in pages]

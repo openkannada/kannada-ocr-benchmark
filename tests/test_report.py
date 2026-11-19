@@ -10,9 +10,9 @@ from kocr_bench.kannadi import kannadi_normalizer
 from kocr_bench.report import report, robustness
 
 PAGES = [
-    {"id": "0001", "subset": "old", "book": "A", "text": "ಕನ್ನಡ ನಾಡು ನುಡಿ"},
-    {"id": "0002", "subset": "modern", "book": "B", "text": "ಹೊಸ ಪುಸ್ತಕ ಇದು"},
-    {"id": "0003", "subset": "degraded", "book": "C", "text": "ಹಳೆಯ ಕಾಗದ"},
+    {"id": "0001", "subset": "old", "book": "A", "text": "ಕನ್ನಡ ನಾಡು ನುಡಿ", "image_sha256": "a"},
+    {"id": "0002", "subset": "modern", "book": "B", "text": "ಹೊಸ ಪುಸ್ತಕ ಇದು", "image_sha256": "b"},
+    {"id": "0003", "subset": "degraded", "book": "C", "text": "ಹಳೆಯ ಕಾಗದ", "image_sha256": "c"},
 ]
 
 
@@ -23,7 +23,10 @@ def write(tmp_path, outputs: dict[str, list[str]]):
     predictions = tmp_path / "results" / "predictions"
     predictions.mkdir(parents=True)
     for key, texts in outputs.items():
-        rows = [{"id": p["id"], "seconds": 1.0, "text": t} for p, t in zip(PAGES, texts, strict=True)]
+        rows = [
+            {"id": p["id"], "image_sha256": p["image_sha256"], "seconds": 1.0, "text": t}
+            for p, t in zip(PAGES, texts, strict=True)
+        ]
         (predictions / f"{key}.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows))
     return gold, tmp_path / "results"
 
@@ -37,7 +40,7 @@ def test_report_scores_complete_runs_and_lists_the_rest(tmp_path):
         },
     )
     (results / "predictions" / "easyocr.jsonl").write_text(
-        json.dumps({"id": "0001", "seconds": 1, "text": "ಕನ್ನಡ"}, ensure_ascii=False)
+        json.dumps({"id": "0001", "image_sha256": "a", "seconds": 1, "text": "ಕನ್ನಡ"}, ensure_ascii=False)
     )
     out = report(gold, results)
     stock = out["systems"]["tesseract-kan-psm3"]
@@ -80,3 +83,18 @@ def test_robustness_ranks_under_both_normalizations(tmp_path, monkeypatch):
     ft = out["systems"]["tesseract-kan_ft_ofl3-psm3"]["all"]
     assert ft["rank_cer"] == ft["rank_cer_kannadi"] == 1
     assert (results / "robustness-kannadi-canonical.json").exists()
+
+
+def test_outputs_from_another_scan_are_stale(tmp_path):
+    from kocr_bench.run import load_predictions
+
+    gold, results = write(tmp_path, {"easyocr": [p["text"] for p in PAGES]})
+    path = results / "predictions" / "easyocr.jsonl"
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    rows[1]["image_sha256"] = "old scan"
+    rows.append({"id": "0003", "image_sha256": "c", "seconds": 1, "text": "ಹೊಸದು"})
+    path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows))
+    fresh = load_predictions(results, "easyocr", PAGES)
+    assert set(fresh) == {"0001", "0003"}
+    assert fresh["0003"]["text"] == "ಹೊಸದು"
+    assert report(gold, results)["systems"]["easyocr"]["status"].startswith("incomplete: 1 of 3")

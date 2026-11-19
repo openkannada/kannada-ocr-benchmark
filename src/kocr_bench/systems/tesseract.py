@@ -35,8 +35,9 @@ copes better with drop capitals and ornaments in old books."""
 
 
 def version() -> str:
+    """Tesseract's and Leptonica's versions, from `tesseract --version`."""
     out = subprocess.run(["tesseract", "--version"], capture_output=True, text=True, check=True).stdout
-    return out.split()[1]
+    return " ".join(out.split()[:3])
 
 
 def check_model(tessdata: Path, lang: str) -> Path:
@@ -53,6 +54,7 @@ class Tesseract:
     def __init__(self, tessdata: Path, lang: str, page_mode: int) -> None:
         check_model(tessdata, lang)
         self.tessdata, self.lang, self.page_mode = tessdata, lang, page_mode
+        self.details = {"tesseract": version()}
 
     def __call__(self, image: Path) -> str:
         result = subprocess.run(
