@@ -19,6 +19,7 @@ Character error rate (CER) and word error rate (WER), in percent, after normaliz
 | Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 4.6 [3.0, 7.3] | 8.1 [6.4, 10.0] | 10.1 [6.0, 18.4] | 7.3 [5.7, 9.3] | 1.8 |
 | Tesseract, stock kan (tessdata_best), page mode 4 | 5.6 [3.8, 8.0] | 10.3 [8.4, 12.4] | 10.1 [7.9, 13.1] | 8.7 [7.2, 10.4] | 1.25 |
 | Tesseract, stock kan (tessdata_best), page mode 3 | 5.8 [3.9, 8.9] | 11.2 [9.0, 13.6] | 13.2 [8.7, 21.5] | 9.8 [7.8, 12.2] | 1.39 |
+| EasyOCR 1.7.2, Kannada and English | 9.5 [7.8, 11.6] | 17.3 [15.2, 19.9] | 15.0 [13.1, 17.6] | 14.3 [12.6, 16.4] | 3.71 |
 
 ## WER
 
@@ -28,6 +29,7 @@ Character error rate (CER) and word error rate (WER), in percent, after normaliz
 | Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 21.8 [16.0, 28.8] | 42.3 [36.4, 49.1] | 32.5 [26.3, 43.7] | 33.7 [28.9, 39.8] | 1.8 |
 | Tesseract, stock kan (tessdata_best), page mode 4 | 27.1 [20.6, 35.4] | 48.3 [42.3, 54.8] | 40.1 [33.2, 45.3] | 39.7 [34.5, 45.7] | 1.25 |
 | Tesseract, stock kan (tessdata_best), page mode 3 | 27.4 [20.7, 36.1] | 49.5 [43.3, 56.3] | 43.2 [35.5, 52.9] | 41.1 [35.5, 47.6] | 1.39 |
+| EasyOCR 1.7.2, Kannada and English | 48.8 [42.9, 56.9] | 81.6 [75.1, 89.6] | 63.9 [58.9, 69.2] | 67.5 [61.3, 75.1] | 3.71 |
 
 ## Paired differences
 
@@ -48,9 +50,9 @@ CER of the first system minus the second, on the same pages, in points. An inter
 
 | System | Status |
 |---|---|
-| EasyOCR 1.7.2, Kannada and English | not run yet |
 | Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | not run yet |
 | IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer | not run yet |
+| dots.mocr, 8-bit MLX build | not run yet |
 | Google Gemini (vision, prompted to transcribe) | pending: needs approved spend and an API key |
 | Google Document AI, Enterprise Document OCR | pending: needs approved spend and an API key |
 | Sarvam Vision, document digitization | pending: needs approved spend and an API key |
