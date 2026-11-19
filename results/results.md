@@ -73,6 +73,7 @@ CER of the first system minus the second, on the same pages, in points. An inter
 |---|---|
 | IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer | not run yet |
 | dots.mocr, 8-bit MLX build | not run yet |
+| Lipi Gnani (MILE lab, IISc), private run | run privately; scores are held until its developers have seen them |
 | Google Gemini (vision, prompted to transcribe) | pending: needs approved spend and an API key |
 | Google Document AI, Enterprise Document OCR | pending: needs approved spend and an API key |
 | Sarvam Vision, document digitization | pending: needs approved spend and an API key |
@@ -91,5 +92,5 @@ CER of the first system minus the second, on the same pages, in points. An inter
 | Sanchaya OCR web tool (sanchaya/ocrsanchaya, MIT) | Runs tesseract.js 2.0.0-alpha.13 in the browser with the kan model from tessdata.projectnaptha.com/4.0.0, which is byte for byte the kan model of tesseract-ocr/tessdata. That model is scored here as tesseract-kan_tessdata, with Tesseract 5.5.4. | https://github.com/sanchaya/ocrsanchaya | 2026-11-19 |
 | Sanchaya Tesseract training (sanchaya/tesseract-training-kannada, Apache-2.0) | No released model: its tessdata_best folder holds only a placeholder file, so there is nothing to score. | https://github.com/sanchaya/tesseract-training-kannada | 2026-11-19 |
 | Tesseract contributed models (sanchaya/tessdata_contrib, Apache-2.0) | No Kannada model. | https://github.com/sanchaya/tessdata_contrib | 2026-11-19 |
-| Lipi Gnani, MILE lab, IISc (MILE-IISc/MILE-OCR-Engine) | Source and models are on GitHub (SVM classifiers and a Keras CRNN), with no license in this or any other MILE-IISc repository, so no license grants use. It builds as a Linux amd64 Docker image on MILE's tensorflow-with-opencv base. Not scored here until the license is settled; its web app (MILE-IISc/ocr-web-app) must be self-hosted, and no gold page was sent anywhere. | https://github.com/MILE-IISc/MILE-OCR-Engine | 2026-11-19 |
+| Lipi Gnani, MILE lab, IISc (MILE-IISc/MILE-OCR-Engine) | Source and models are on GitHub with no license in any MILE-IISc repository. It is scored privately, in a local Docker container with no network, built by scripts/lipignani.sh; none of its code or models is stored here, and its scores are held until the MILE lab has seen them. | https://github.com/MILE-IISc/MILE-OCR-Engine | 2026-11-19 |
 | IndicOCR (bodhan-ai/indic-ocr) | Gated behind a custom license on Hugging Face; not scored until the license is accepted. | https://huggingface.co/bodhan-ai/indic-ocr | 2026-11-19 |
