@@ -9,7 +9,7 @@ An independent benchmark of Kannada OCR. The gold set is proofread pages from Ka
 ## Commands
 
 ```sh
-uv sync                                  # add --extra easyocr --extra surya for those systems
+uv sync                                  # add --extra easyocr --extra surya --extra vlm for those systems
 uv run pytest                            # offline tests, under 5 seconds
 uv run ruff check . && uv run ruff format --check .
 uvx reuse lint                           # every file has a license
@@ -24,7 +24,7 @@ uv run kocr-bench report                 # writes results/results.json and resul
 ./scripts/run-local.sh                   # every local system in turn, under time limits
 ```
 
-Surya needs `llama-server` from llama.cpp (`brew install llama.cpp`).
+Surya needs `llama-server` from llama.cpp (`brew install llama.cpp`). IndicPhotoOCR pins torch 2.5.0 and numpy 1.26, so `scripts/indicphotoocr.sh` builds it its own environment under `data/venvs`.
 
 ## Architecture
 

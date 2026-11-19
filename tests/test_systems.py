@@ -42,3 +42,10 @@ def test_indicphotoocr_reply_becomes_lines():
 
     reply = 'KOCR-BENCH\t[[120, 10, 200, 30, "ಎರಡು"], [10, 12, 100, 30, "ಒಂದು"], [10, 60, 90, 80, "ಮೂರು"]]\n'
     assert parse_reply(reply) == "ಒಂದು ಎರಡು\nಮೂರು"
+
+
+def test_dots_markup_is_stripped():
+    from kocr_bench.systems.dots import strip_markup
+
+    assert strip_markup("```text\nಕನ್ನಡ\n```<|endoftext|>") == "ಕನ್ನಡ"
+    assert strip_markup("ಕನ್ನಡ<|im_end|>") == "ಕನ್ನಡ"

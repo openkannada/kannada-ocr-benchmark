@@ -3,7 +3,7 @@
 An independent benchmark of OCR for printed Kannada: modern print, pre-1950 print and degraded scans. Nobody else publishes independent numbers for Kannada print or old print.
 
 - **Gold set:** 234 proofread pages from 49 books on [Kannada Wikisource](https://kn.wikisource.org), printed from 1848 to 2024. The text is under CC BY-SA 4.0, and every scan is public domain or CC BY-SA. Each page is pinned to a Wikisource revision and a scan SHA-256, and records its source and license.
-- **Systems:** stock Tesseract, Open Kannada's Tesseract fine-tune, EasyOCR, Surya and IndicPhotoOCR, all run on 1 Mac. Gemini, Google Document AI and Sarvam Vision are paid services and wait on approval.
+- **Systems:** stock Tesseract, Open Kannada's Tesseract fine-tune, EasyOCR, Surya, IndicPhotoOCR and dots.mocr, all run on 1 Mac. Gemini, Google Document AI and Sarvam Vision are paid services and wait on approval.
 - **Scoring:** character and word error rates after 1 shared normalization, per subset, with 95% intervals from resampling whole books.
 
 ## Results
@@ -46,7 +46,8 @@ Scores are page level, so they include reading order and Wikisource conventions 
 ## Reproduce
 
 ```sh
-uv sync --extra easyocr --extra surya
+uv sync --extra easyocr --extra surya --extra vlm
+./scripts/indicphotoocr.sh               # IndicPhotoOCR's own environment
 uv run kocr-bench fetch                   # the 234 scans, checked against their SHA-256
 uv run kocr-bench models                  # the 2 Tesseract models, checked
 ./scripts/run-local.sh                    # every local system, 1 at a time, with time limits

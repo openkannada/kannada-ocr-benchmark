@@ -17,6 +17,7 @@ dependencies = [
 [project.optional-dependencies]
 easyocr = ["easyocr==1.7.2"]
 surya = ["surya-ocr==0.24.0"]
+vlm = ["mlx-vlm==0.8.0; sys_platform == 'darwin'"]
 
 [project.scripts]
 kocr-bench = "kocr_bench.cli:main"

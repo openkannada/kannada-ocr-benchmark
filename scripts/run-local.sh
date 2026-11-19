@@ -12,13 +12,15 @@ limit_for() {
     tesseract-*) echo 3600 ;;
     easyocr) echo 10800 ;;
     surya) echo 21600 ;;
+    dots-mocr) echo 28800 ;;
+    indicphotoocr) echo 14400 ;;
     *) echo 7200 ;;
   esac
 }
 if [ $# -eq 0 ]; then
   set -- tesseract-kan-psm3 tesseract-kan-psm4 tesseract-kan_ft_ofl3-psm3 tesseract-kan_ft_ofl3-psm4 easyocr surya
 fi
-uv sync --locked --extra easyocr --extra surya
+uv sync --locked --extra easyocr --extra surya --extra vlm
 uv run kocr-bench fetch
 uv run kocr-bench models
 for system in "$@"; do
