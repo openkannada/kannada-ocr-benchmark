@@ -50,6 +50,8 @@ CER of the first system minus the second, on the same pages, in points. An inter
 
 | System | Status |
 |---|---|
+| Tesseract, stock kan (tessdata, the default install), page mode 3 | not run yet |
+| Tesseract, stock kan (tessdata, the default install), page mode 4 | not run yet |
 | Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | not run yet |
 | IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer | not run yet |
 | dots.mocr, 8-bit MLX build | not run yet |
@@ -63,3 +65,12 @@ CER of the first system minus the second, on the same pages, in points. An inter
 |---|---|---|---|
 | Azure AI Document Intelligence, Read | Kannada is not in the printed-text OCR language table; it appears only under language detection. | https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/language-support/ocr | 2026-11-19 |
 | Apple Vision (VNRecognizeTextRequest and RecognizeTextRequest), macOS 27 | The supported recognition languages include Hindi and Marathi but not Kannada. | supportedRecognitionLanguages, queried on macOS 27 (Darwin 27.0.0) | 2026-11-19 |
+
+## Other Kannada OCR work
+
+| Project | Status | Source | Checked |
+|---|---|---|---|
+| Sanchaya OCR web tool (sanchaya/ocrsanchaya, MIT) | Runs tesseract.js 2.0.0-alpha.13 in the browser with the kan model from tessdata.projectnaptha.com/4.0.0, which is byte for byte the kan model of tesseract-ocr/tessdata. That model is scored here as tesseract-kan_tessdata, with Tesseract 5.5.4. | https://github.com/sanchaya/ocrsanchaya | 2026-11-19 |
+| Sanchaya Tesseract training (sanchaya/tesseract-training-kannada, Apache-2.0) | No released model: its tessdata_best folder holds only a placeholder file, so there is nothing to score. | https://github.com/sanchaya/tesseract-training-kannada | 2026-11-19 |
+| Tesseract contributed models (sanchaya/tessdata_contrib, Apache-2.0) | No Kannada model. | https://github.com/sanchaya/tessdata_contrib | 2026-11-19 |
+| IndicOCR (bodhan-ai/indic-ocr) | Gated behind a custom license on Hugging Face; not scored until the license is accepted. | https://huggingface.co/bodhan-ai/indic-ocr | 2026-11-19 |
