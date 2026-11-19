@@ -7,6 +7,7 @@ PARSeq recognizer on each box. It runs in its own environment; see scripts/indic
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -18,6 +19,8 @@ PYTHON = ROOT / "data" / "venvs" / "indicphotoocr" / "bin" / "python"
 WORKER = ROOT / "scripts" / "indicphotoocr_worker.py"
 MARKER = "KOCR-BENCH"
 COMMIT = "0f4c2714809358c94ea5d56e87949fb9f94c3cbc"
+THREADS = "4"
+"""Its CPU pipeline otherwise takes every core of a machine shared with other jobs."""
 
 
 def parse_reply(line: str) -> str:
@@ -35,7 +38,9 @@ class IndicPhotoOCR:
             stdout=subprocess.PIPE,
             text=True,
             encoding="utf-8",
+            env={**os.environ, "OMP_NUM_THREADS": THREADS, "MKL_NUM_THREADS": THREADS},
         )
+        self.details = {"threads": THREADS}
 
     def __call__(self, image: Path) -> str:
         assert self.process.stdin and self.process.stdout

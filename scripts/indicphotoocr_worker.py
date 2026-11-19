@@ -9,10 +9,13 @@ import os
 import sys
 
 import cv2
+import torch
 from IndicPhotoOCR.ocr import OCR
 
 MARKER = "KOCR-BENCH"
 
+torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))
+cv2.setNumThreads(int(os.environ.get("OMP_NUM_THREADS", "4")))
 ocr = OCR(device="cpu", identifier_lang="kannada", detector="textbpn")
 for line in sys.stdin:
     path = line.strip()
