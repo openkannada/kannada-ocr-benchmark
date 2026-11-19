@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 The Open Kannada Authors
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
-"""EasyOCR with its Kannada recognizer, on the CPU."""
+"""EasyOCR with its Kannada recognizer, on the Apple GPU (MPS) when there is one."""
 
 from __future__ import annotations
 
@@ -20,8 +20,9 @@ class EasyOCR:
 
         MODEL_DIR.mkdir(parents=True, exist_ok=True)
         self.reader = easyocr.Reader(
-            ["kn", "en"], gpu=False, model_storage_directory=str(MODEL_DIR), verbose=False
+            ["kn", "en"], gpu=True, model_storage_directory=str(MODEL_DIR), verbose=False
         )
+        self.details = {"device": str(self.reader.device)}
 
     def __call__(self, image: Path) -> str:
         results = self.reader.readtext(str(image), detail=1, paragraph=False)
@@ -33,6 +34,6 @@ SYSTEM = System(
     label="EasyOCR 1.7.2, Kannada and English",
     kind="local",
     license="Apache-2.0",
-    details={"package": "easyocr==1.7.2", "languages": "kn,en", "device": "cpu"},
+    details={"package": "easyocr==1.7.2", "languages": "kn,en"},
     load=EasyOCR,
 )

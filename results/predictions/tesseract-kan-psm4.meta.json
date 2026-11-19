@@ -1,0 +1,11 @@
+{
+ "system": "tesseract-kan-psm4",
+ "label": "Tesseract, stock kan (tessdata_best), page mode 4",
+ "license": "Apache-2.0",
+ "model": "kan",
+ "model_sha256": "6f195e0f33f0ec5118c97eff777ed70ac453d67c32bf06a43f79dab875f8ebfe",
+ "psm": "4",
+ "machine": "Darwin 27.0.0 arm64",
+ "python": "3.13.9",
+ "started": "2026-11-19T12:15:08+00:00"
+}

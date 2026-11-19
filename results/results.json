@@ -1,0 +1,398 @@
+{
+ "normalization": "nfc-zw-anusvara-v1",
+ "pages": 234,
+ "systems": {
+  "tesseract-kan-psm3": {
+   "label": "Tesseract, stock kan (tessdata_best), page mode 3",
+   "kind": "local",
+   "license": "Apache-2.0",
+   "status": "scored",
+   "seconds_per_page": 1.39,
+   "subsets": {
+    "modern": {
+     "pages": 70,
+     "books": 11,
+     "cer": 0.05829794671958379,
+     "cer_95": [
+      0.038502683745895314,
+      0.08886257518468184
+     ],
+     "wer": 0.27405768739896197,
+     "wer_95": [
+      0.20706029925633904,
+      0.36081551466931877
+     ]
+    },
+    "old": {
+     "pages": 122,
+     "books": 34,
+     "cer": 0.11181127807400226,
+     "cer_95": [
+      0.09008931761343338,
+      0.1361724540085023
+     ],
+     "wer": 0.4954484837942831,
+     "wer_95": [
+      0.43305094717025533,
+      0.5632279534109818
+     ]
+    },
+    "degraded": {
+     "pages": 42,
+     "books": 13,
+     "cer": 0.13223774308408656,
+     "cer_95": [
+      0.08705955810356326,
+      0.21484295959891184
+     ],
+     "wer": 0.43215558194774345,
+     "wer_95": [
+      0.3545912251258691,
+      0.5294917559068503
+     ]
+    },
+    "all": {
+     "pages": 234,
+     "books": 49,
+     "cer": 0.09793084237238044,
+     "cer_95": [
+      0.07832799487508008,
+      0.12174809063087332
+     ],
+     "wer": 0.4107062905753302,
+     "wer_95": [
+      0.35486049212651594,
+      0.47621084797555385
+     ]
+    }
+   }
+  },
+  "tesseract-kan-psm4": {
+   "label": "Tesseract, stock kan (tessdata_best), page mode 4",
+   "kind": "local",
+   "license": "Apache-2.0",
+   "status": "scored",
+   "seconds_per_page": 1.25,
+   "subsets": {
+    "modern": {
+     "pages": 70,
+     "books": 11,
+     "cer": 0.055501290369014696,
+     "cer_95": [
+      0.03814919208550777,
+      0.07992969724458555
+     ],
+     "wer": 0.2705692163702884,
+     "wer_95": [
+      0.2060353798126951,
+      0.35422937208095484
+     ]
+    },
+    "old": {
+     "pages": 122,
+     "books": 34,
+     "cer": 0.10289644319866242,
+     "cer_95": [
+      0.0839767841471419,
+      0.1236696812231438
+     ],
+     "wer": 0.48257668000231924,
+     "wer_95": [
+      0.42296413264155197,
+      0.5477816679102336
+     ]
+    },
+    "degraded": {
+     "pages": 42,
+     "books": 13,
+     "cer": 0.10139687756778965,
+     "cer_95": [
+      0.07911104171546049,
+      0.13111353711790394
+     ],
+     "wer": 0.4008313539192399,
+     "wer_95": [
+      0.33191107118796315,
+      0.4527191298784389
+     ]
+    },
+    "all": {
+     "pages": 234,
+     "books": 49,
+     "cer": 0.08695829412544034,
+     "cer_95": [
+      0.07175806481694466,
+      0.1042035139662628
+     ],
+     "wer": 0.39744235504813075,
+     "wer_95": [
+      0.34484640960746366,
+      0.45734434124527
+     ]
+    }
+   }
+  },
+  "tesseract-kan_ft_ofl3-psm3": {
+   "label": "Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3",
+   "kind": "local",
+   "license": "Apache-2.0",
+   "status": "scored",
+   "seconds_per_page": 1.8,
+   "subsets": {
+    "modern": {
+     "pages": 70,
+     "books": 11,
+     "cer": 0.046113984309935324,
+     "cer_95": [
+      0.029735557825445465,
+      0.07319858121568437
+     ],
+     "wer": 0.2184974049178933,
+     "wer_95": [
+      0.15984430749270193,
+      0.2882867132867133
+     ]
+    },
+    "old": {
+     "pages": 122,
+     "books": 34,
+     "cer": 0.08064799398652589,
+     "cer_95": [
+      0.06375986697250721,
+      0.09975432316371877
+     ],
+     "wer": 0.4230880732881081,
+     "wer_95": [
+      0.3642283618891067,
+      0.490836197021764
+     ]
+    },
+    "degraded": {
+     "pages": 42,
+     "books": 13,
+     "cer": 0.10092212179311603,
+     "cer_95": [
+      0.05993802703994327,
+      0.18438200490017204
+     ],
+     "wer": 0.3251187648456057,
+     "wer_95": [
+      0.26346179669665637,
+      0.4371951219512195
+     ]
+    },
+    "all": {
+     "pages": 234,
+     "books": 49,
+     "cer": 0.07300990926415986,
+     "cer_95": [
+      0.05718028342495169,
+      0.09339173599893986
+     ],
+     "wer": 0.3373349003805686,
+     "wer_95": [
+      0.28940083053193594,
+      0.3979425454329845
+     ]
+    }
+   }
+  },
+  "tesseract-kan_ft_ofl3-psm4": {
+   "label": "Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4",
+   "kind": "local",
+   "license": "Apache-2.0",
+   "status": "scored",
+   "seconds_per_page": 1.62,
+   "subsets": {
+    "modern": {
+     "pages": 70,
+     "books": 11,
+     "cer": 0.04323507336082008,
+     "cer_95": [
+      0.02936771504851208,
+      0.06362467014096086
+     ],
+     "wer": 0.21483876457074788,
+     "wer_95": [
+      0.15926524020993138,
+      0.2806046833316866
+     ]
+    },
+    "old": {
+     "pages": 122,
+     "books": 34,
+     "cer": 0.07351753110357086,
+     "cer_95": [
+      0.059228600216009335,
+      0.08911177873280612
+     ],
+     "wer": 0.4084188554531223,
+     "wer_95": [
+      0.35108556832694765,
+      0.4732950924155513
+     ]
+    },
+    "degraded": {
+     "pages": 42,
+     "books": 13,
+     "cer": 0.07123162603852826,
+     "cer_95": [
+      0.05574056454170631,
+      0.09908732342689415
+     ],
+     "wer": 0.29572446555819476,
+     "wer_95": [
+      0.2571105365223012,
+      0.33786685755189694
+     ]
+    },
+    "all": {
+     "pages": 234,
+     "books": 49,
+     "cer": 0.0630870568092645,
+     "cer_95": [
+      0.0522555772201261,
+      0.07600928476907391
+     ],
+     "wer": 0.3235113051264831,
+     "wer_95": [
+      0.27987844234079173,
+      0.37878336510962823
+     ]
+    }
+   }
+  },
+  "easyocr": {
+   "label": "EasyOCR 1.7.2, Kannada and English",
+   "kind": "local",
+   "license": "Apache-2.0",
+   "status": "not run yet"
+  },
+  "surya": {
+   "label": "Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode",
+   "kind": "local",
+   "license": "code Apache-2.0; weights modified AI Pubs Open Rail-M",
+   "status": "not run yet"
+  },
+  "indicphotoocr": {
+   "label": "IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer",
+   "kind": "local",
+   "license": "MIT",
+   "status": "not run yet"
+  },
+  "gemini": {
+   "label": "Google Gemini (vision, prompted to transcribe)",
+   "kind": "vendor",
+   "license": "proprietary",
+   "status": "pending: needs approved spend and an API key"
+  },
+  "google-document-ai": {
+   "label": "Google Document AI, Enterprise Document OCR",
+   "kind": "vendor",
+   "license": "proprietary",
+   "status": "pending: needs approved spend and an API key"
+  },
+  "sarvam-vision": {
+   "label": "Sarvam Vision, document digitization",
+   "kind": "vendor",
+   "license": "proprietary",
+   "status": "pending: needs approved spend and an API key"
+  }
+ },
+ "comparisons": [
+  {
+   "a": "tesseract-kan_ft_ofl3-psm3",
+   "b": "tesseract-kan-psm3",
+   "subset": "modern",
+   "cer_difference": -0.012183962409648467,
+   "cer_difference_95": [
+    -0.019963931242354307,
+    -0.006721639444909021
+   ]
+  },
+  {
+   "a": "tesseract-kan_ft_ofl3-psm3",
+   "b": "tesseract-kan-psm3",
+   "subset": "old",
+   "cer_difference": -0.031163284087476373,
+   "cer_difference_95": [
+    -0.037853407842839276,
+    -0.025142425299383785
+   ]
+  },
+  {
+   "a": "tesseract-kan_ft_ofl3-psm3",
+   "b": "tesseract-kan-psm3",
+   "subset": "degraded",
+   "cer_difference": -0.03131562129097053,
+   "cer_difference_95": [
+    -0.04197607938489846,
+    -0.016321878628876185
+   ]
+  },
+  {
+   "a": "tesseract-kan_ft_ofl3-psm3",
+   "b": "tesseract-kan-psm3",
+   "subset": "all",
+   "cer_difference": -0.024920933108220578,
+   "cer_difference_95": [
+    -0.031084184069258697,
+    -0.019074742727792776
+   ]
+  },
+  {
+   "a": "tesseract-kan_ft_ofl3-psm4",
+   "b": "tesseract-kan-psm4",
+   "subset": "modern",
+   "cer_difference": -0.012266217008194615,
+   "cer_difference_95": [
+    -0.019891840073357023,
+    -0.006795736257687542
+   ]
+  },
+  {
+   "a": "tesseract-kan_ft_ofl3-psm4",
+   "b": "tesseract-kan-psm4",
+   "subset": "old",
+   "cer_difference": -0.029378912095091567,
+   "cer_difference_95": [
+    -0.0352417906061962,
+    -0.023866254455231092
+   ]
+  },
+  {
+   "a": "tesseract-kan_ft_ofl3-psm4",
+   "b": "tesseract-kan-psm4",
+   "subset": "degraded",
+   "cer_difference": -0.03016525152926139,
+   "cer_difference_95": [
+    -0.03925250491970737,
+    -0.016455725173368733
+   ]
+  },
+  {
+   "a": "tesseract-kan_ft_ofl3-psm4",
+   "b": "tesseract-kan-psm4",
+   "subset": "all",
+   "cer_difference": -0.02387123731617584,
+   "cer_difference_95": [
+    -0.029625198734396396,
+    -0.018350044407049036
+   ]
+  }
+ ],
+ "unsupported": [
+  {
+   "name": "Azure AI Document Intelligence, Read",
+   "fact": "Kannada is not in the printed-text OCR language table; it appears only under language detection.",
+   "source": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/language-support/ocr",
+   "checked": "2026-11-19"
+  },
+  {
+   "name": "Apple Vision (VNRecognizeTextRequest and RecognizeTextRequest), macOS 27",
+   "fact": "The supported recognition languages include Hindi and Marathi but not Kannada.",
+   "source": "supportedRecognitionLanguages, queried on macOS 27 (Darwin 27.0.0)",
+   "checked": "2026-11-19"
+  }
+ ]
+}
