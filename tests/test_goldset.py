@@ -4,6 +4,7 @@
 import json
 
 import numpy as np
+import pytest
 from PIL import Image
 
 from kocr_bench import goldset
@@ -141,7 +142,13 @@ def test_select_caps_pages_per_book_and_subset(tmp_path):
                 }
             )
     (collected / "candidates.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
-    chosen = goldset.select(collected, tmp_path / "gold", per_book={"old": 3, "modern": 3, "degraded": 3})
+
+    def render(url):
+        return {"image_url": url + "?big", "image_sha256": "1" * 64, "image_width": 1280, "image_height": 9}
+
+    chosen = goldset.select(
+        collected, tmp_path / "gold", render, per_book={"old": 3, "modern": 3, "degraded": 3}
+    )
     subsets = [(r["book"], r["subset"]) for r in chosen]
     assert subsets.count(("Old.djvu", "old")) == 3
     assert subsets.count(("New.pdf", "modern")) == 3
@@ -150,6 +157,26 @@ def test_select_caps_pages_per_book_and_subset(tmp_path):
     assert [r["id"] for r in chosen] == [goldset.page_id(r["book"], r["page"]) for r in chosen]
     assert len({r["id"] for r in chosen}) == len(chosen)
     assert len(goldset.load(tmp_path / "gold")) == len(chosen)
+    first = chosen[0]
+    assert first["image_url"] == first["view_url"] + "?big"
+    assert (first["image_sha256"], first["view_sha256"]) == ("1" * 64, "0" * 64)
+
+
+def test_the_systems_read_a_wider_render_of_the_page_view_thumbnail():
+    from kocr_bench.goldset import render_url
+
+    thumb = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/B.pdf/page51-500px-B.pdf.jpg"
+    assert render_url(thumb) == thumb.replace("-500px-", "-1280px-")
+    assert render_url(thumb, 960).endswith("/page51-960px-B.pdf.jpg")
+    with pytest.raises(ValueError):
+        render_url("https://upload.wikimedia.org/wikipedia/commons/a/a9/B.jpg")
+
+
+def test_each_image_url_has_its_own_file(tmp_path):
+    from kocr_bench.goldset import image_path
+
+    small = "https://x/page5-500px-B.pdf.jpg"
+    assert image_path(tmp_path, small) != image_path(tmp_path, small.replace("500px", "1280px"))
 
 
 def test_line_pitch_is_not_the_search_floor_on_pages_with_gaps():

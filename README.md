@@ -2,7 +2,7 @@
 
 An independent benchmark of OCR for printed Kannada: modern print, pre-1950 print and degraded scans. Nobody else publishes independent numbers for Kannada print or old print.
 
-- **Gold set:** 229 proofread pages from 48 books on [Kannada Wikisource](https://kn.wikisource.org), printed from 1848 to 2024. The text is under CC BY-SA 4.0, and every scan is public domain or CC BY-SA. Each page is pinned to a Wikisource revision and a scan SHA-256, and records its source and license.
+- **Gold set:** 229 proofread pages from 48 books on [Kannada Wikisource](https://kn.wikisource.org), printed from 1848 to 2024. The text is under CC BY-SA 4.0, and every scan is public domain or CC BY-SA. Each page is pinned to a Wikisource revision and a scan SHA-256, and records its source and license. Every system reads the page rendered 1280 pixels wide.
 - **Systems:** stock Tesseract, Open Kannada's Tesseract fine-tune, EasyOCR, Surya, IndicPhotoOCR and dots.mocr, all run on 1 Mac. Gemini, Google Document AI and Sarvam Vision are paid services and wait on approval.
 - **Scoring:** character and word error rates after 1 shared normalization, per subset, with 95% intervals from resampling whole books.
 
@@ -16,7 +16,7 @@ Full tables, with word error rates and paired differences, are in [results/resul
 
 | Subset | Pages | Books | Printed | What it tests |
 |---|---|---|---|---|
-| modern | 70 | 11 | 1955 to 2024 | offset print, mostly 680 to 950 pixel scans |
+| modern | 70 | 11 | 1955 to 2024 | offset print |
 | old | 122 | 34 | 1848 to 1948 | letterpress, old typefaces and spellings |
 | degraded | 37 | 12 | 1868 to 2024 | faded, discolored, low-resolution or speckled scans |
 

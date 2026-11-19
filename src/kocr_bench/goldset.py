@@ -5,7 +5,8 @@
 
 Building it has 2 steps. `collect` reads every index, keeps eligible books and fetches up to a
 fixed number of proofread pages from each, with their scans. `select` assigns each page to 1
-subset and writes `gold/pages.jsonl`. `fetch` downloads the scans listed there and checks them.
+subset, downloads each chosen page rendered `RENDER_WIDTH` pixels wide and writes
+`gold/pages.jsonl`. `fetch` downloads the renders listed there and checks them.
 """
 
 from __future__ import annotations
@@ -14,8 +15,11 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+
+from PIL import Image
 
 from .http import Client
 from .normalize import normalize
@@ -27,6 +31,10 @@ PUBLIC_DOMAIN = re.compile(r"^(PDM|Public domain|CC0)$")
 MODERN_FROM = 1950
 """Books printed in 1950 or later are modern print; earlier ones are old print."""
 TEXT_LICENSE = "CC BY-SA 4.0"
+RENDER_WIDTH = 1280
+"""Every system reads each page rendered this wide. The page view shows narrower thumbnails, 500
+pixels wide for most modern books, and the scan measures are taken on those."""
+THUMB_WIDTH = re.compile(r"(/page\d+-)\d+(px-)")
 
 
 @dataclass(frozen=True)
@@ -176,8 +184,7 @@ def collect(client: Client, exclusions: Exclusions, out: Path, pages_per_book: i
                 "text": page.text,
             }
             if not problem:
-                path = image_path(images, row)
-                client.download(page.image_url, path)
+                path = client.download(page.image_url, image_path(images, page.image_url))
                 row["image_sha256"] = sha256(path)
                 row["scan_quality"] = measure(path).as_dict()
             candidates.append(row)
@@ -187,10 +194,32 @@ def collect(client: Client, exclusions: Exclusions, out: Path, pages_per_book: i
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def image_path(images: Path, row: dict) -> Path:
-    suffix = Path(row["image_url"]).suffix or ".jpg"
-    stem = hashlib.sha256(f"{row['file']}/{row['page']}".encode()).hexdigest()[:16]
-    return images / f"{stem}{suffix}"
+def image_path(images: Path, url: str) -> Path:
+    suffix = Path(url).suffix or ".jpg"
+    return images / f"{hashlib.sha256(url.encode()).hexdigest()[:16]}{suffix}"
+
+
+def render_url(thumb_url: str, width: int = RENDER_WIDTH) -> str:
+    """The same Wikimedia page thumbnail at another width."""
+    url, n = THUMB_WIDTH.subn(rf"\g<1>{width}\g<2>", thumb_url)
+    if n != 1:
+        raise ValueError(f"not a Wikimedia page thumbnail: {thumb_url}")
+    return url
+
+
+Render = Callable[[str], dict]
+"""Maps a page-view thumbnail URL to the `image_*` fields of the image the systems read."""
+
+
+def renderer(client: Client, images: Path, width: int = RENDER_WIDTH) -> Render:
+    def render(thumb_url: str) -> dict:
+        url = render_url(thumb_url, width)
+        path = client.download(url, image_path(images, url))
+        with Image.open(path) as image:
+            w, h = image.size
+        return {"image_url": url, "image_sha256": sha256(path), "image_width": w, "image_height": h}
+
+    return render
 
 
 def sha256(path: Path) -> str:
@@ -229,10 +258,15 @@ takes fewer pages from each."""
 
 
 def select(
-    collected: Path, gold: Path, per_book: dict[str, int] = PER_BOOK, rule: DegradedRule = DegradedRule()
+    collected: Path,
+    gold: Path,
+    render: Render,
+    per_book: dict[str, int] = PER_BOOK,
+    rule: DegradedRule = DegradedRule(),
 ) -> list[dict]:
     """Assigns subsets and writes `gold/pages.jsonl` and `gold/books.json`, up to `per_book[subset]`
-    pages per book in each subset, spread through the book."""
+    pages per book in each subset, spread through the book. Subsets come from the page-view
+    thumbnail; the systems read `render(thumbnail URL)`."""
     books = {b["file"]: b for b in json.loads((collected / "books.json").read_text(encoding="utf-8"))}
     rows = [json.loads(line) for line in (collected / "candidates.jsonl").open(encoding="utf-8")]
     groups: dict[tuple[str, str], dict[int, dict]] = {}
@@ -263,10 +297,9 @@ def select(
                 "text_license": TEXT_LICENSE,
                 "scan_license": ", ".join(book["scan_licenses"]),
                 "scan_license_page": book["license_page"],
-                "image_url": row["image_url"],
-                "image_sha256": row["image_sha256"],
-                "image_width": row["image_width"],
-                "image_height": row["image_height"],
+                **render(row["image_url"]),
+                "view_url": row["image_url"],
+                "view_sha256": row["image_sha256"],
                 "scan_quality": row["scan_quality"],
                 "text": row["text"],
             }
@@ -288,11 +321,10 @@ def load(gold: Path) -> list[dict]:
 
 
 def fetch(client: Client, pages: list[dict], images: Path) -> dict[str, Path]:
-    """Downloads every scan once and checks it against its SHA-256."""
+    """Downloads every image the systems read once and checks it against its SHA-256."""
     paths = {}
     for row in pages:
-        path = image_path(images, {"file": row["book"], "page": row["page"], "image_url": row["image_url"]})
-        client.download(row["image_url"], path)
+        path = client.download(row["image_url"], image_path(images, row["image_url"]))
         if sha256(path) != row["image_sha256"]:
             raise ValueError(f"{path} does not match the SHA-256 recorded for page {row['id']}")
         paths[row["id"]] = path

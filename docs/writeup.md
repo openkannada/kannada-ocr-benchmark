@@ -12,7 +12,7 @@ Nobody publishes independent numbers on how well OCR reads printed Kannada, and 
 - **Old print:** 122 pages from 34 books printed from 1848 to 1948, set in letterpress with older typefaces and spellings.
 - **Degraded scans:** 37 pages whose scans are faded, discolored, low resolution or speckled, picked by measuring the images.
 
-Every system reads the same scans. We compare each output with the volunteers' text and count the characters it gets wrong: the character error rate, or CER. 5% means about 1 wrong letter or sign in 20.
+Every system reads the same page images, rendered 1280 pixels wide from the scanned books. We compare each output with the volunteers' text and count the characters it gets wrong: the character error rate, or CER. 5% means about 1 wrong letter or sign in 20.
 
 ## Results
 

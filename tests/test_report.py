@@ -68,8 +68,6 @@ def test_report_scores_complete_runs_and_lists_the_rest(tmp_path):
     assert stock["status"] == "scored"
     assert stock["subsets"]["old"]["cer"] == pytest.approx(1 / 15)
     assert stock["subsets"]["modern"]["cer"] == 0
-    assert stock["scan_width"]["1000 px or wider"]["cer"] == pytest.approx(1 / 15)
-    assert stock["scan_width"]["under 1000 px"]["cer"] == 0
     assert out["systems"]["tesseract-kan_ft_ofl3-psm3"]["subsets"]["all"]["cer"] == 0
     assert out["systems"]["easyocr"]["status"].startswith("incomplete: 2 of 3")
     assert out["systems"]["gemini"]["status"].startswith("pending")

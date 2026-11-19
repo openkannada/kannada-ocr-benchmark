@@ -4,11 +4,11 @@
 
 ## Subsets
 
-| Subset | Pages | Books | Printed | Reference characters | Typical scan width | Scan licenses |
-|---|---|---|---|---|---|---|
-| modern | 70 | 11 | 1955 to 2024 | 96,790 | 826 px | CC BY-SA 4.0 (48), CC BY-SA 3.0 (22) |
-| old | 122 | 34 | 1848 to 1948 | 142,395 | 1280 px | public domain (122) |
-| degraded | 37 | 12 | 1868 to 2024 | 50,153 | 906 px | public domain (13), CC BY-SA 4.0 (18), CC BY-SA 3.0 (6) |
+| Subset | Pages | Books | Printed | Reference characters | Scan licenses |
+|---|---|---|---|---|---|
+| modern | 70 | 11 | 1955 to 2024 | 96,790 | CC BY-SA 4.0 (48), CC BY-SA 3.0 (22) |
+| old | 122 | 34 | 1848 to 1948 | 142,395 | public domain (122) |
+| degraded | 37 | 12 | 1868 to 2024 | 50,153 | public domain (13), CC BY-SA 4.0 (18), CC BY-SA 3.0 (6) |
 
 218 pages are validated (quality 4 on Wikisource: checked by a second proofreader) and 11 are proofread (quality 3).
 
@@ -37,13 +37,13 @@ The 176 pages of `kannada-ocr`'s own `wikisource-old` evaluation set are also le
 
 ## Subsets and the degraded rule
 
-Each page goes to exactly 1 subset. A page is **degraded** if its scan meets any of these limits, measured by `scan.py` without OCR:
+Each page goes to exactly 1 subset. A page is **degraded** if its scan meets any of these limits, measured by `scan.py` without OCR on the thumbnail the Wikisource page view loads (500, 960 or 1280 pixels wide, chosen by Wikimedia):
 
 - **low resolution**: the text line pitch is 19 pixels or less;
 - **faded or discolored**: the median paper gray level minus the median ink gray level is 120 or less (0 to 255 scale);
 - **speckled or broken type**: 22% or more of the ink blobs are 1 or 2 pixels.
 
-The limits were set by looking at scans on both sides of each one. Low-resolution modern scans that are still sharp, such as most 680 to 950 pixel scans of books from the 2010s, stay in **modern**. Other pages go to **modern** if the book was printed in 1950 or later and to **old** otherwise. Of the 37 degraded pages, 27 are faded or discolored, 12 low resolution and 6 speckled; some meet more than 1 limit.
+The limits were set by looking at scans on both sides of each one. Modern books whose thumbnails are 500 pixels wide but sharp stay in **modern**. Other pages go to **modern** if the book was printed in 1950 or later and to **old** otherwise. Of the 37 degraded pages, 27 are faded or discolored, 12 low resolution and 6 speckled; some meet more than 1 limit. All 12 low-resolution pages come from 500-pixel thumbnails, so the limit marks type that is small for the page's thumbnail. The systems read a 1280-pixel render of the same page, where those lines are about 2.5 times as far apart; 6 of the 12 meet no other limit.
 
 Then each book gives at most 8 modern, 4 old and 8 degraded pages, spread through the book. Old print has 3 times as many books as modern print, so it takes fewer pages from each.
 
@@ -56,8 +56,8 @@ Then each book gives at most 8 modern, 4 old and 8 degraded pages, spread throug
 
 ## Scans
 
-- The image is the scan thumbnail that the page view itself shows: 1280 pixels wide when the source is wider, or the source width when it is not (608 to 1280 pixels in this set).
-- Each row records `image_url`, `image_sha256`, `image_width` and `image_height`. `kocr-bench fetch` downloads them and refuses any file whose hash differs.
+- Every system reads the page rendered 1280 pixels wide by Wikimedia's thumbnail service, from the book's PDF or DjVu file. The page view itself loads a smaller thumbnail, 500 pixels wide for 111 of the 229 pages, which is too small to be a fair test.
+- Each row records the render as `image_url`, `image_sha256`, `image_width` and `image_height`, and the page-view thumbnail the scan measures were taken on as `view_url` and `view_sha256`. `kocr-bench fetch` downloads the renders and refuses any file whose hash differs.
 - Scans are not stored in this repository.
 
 ## Overlap with training text
@@ -66,7 +66,7 @@ Then each book gives at most 8 modern, 4 old and 8 degraded pages, spread throug
 
 ## Known limits
 
-- **Few modern books.** Only 11 dated modern books have validated pages outside our training set, and most of their scans are low resolution. Modern results describe Wikisource scans of recent books, not clean office documents.
+- **Few modern books.** Only 11 dated modern books have validated pages outside our training set. Modern results describe Wikisource scans of recent books, not clean office documents.
 - **Layout is part of the score.** Scores are page level, so reading order counts. Systems differ here: Tesseract's page mode 3 against mode 4 moves its degraded-page CER by about 3 points. EasyOCR and IndicPhotoOCR return word boxes, which `systems/layout.py` joins into lines for 1 column only, so a 2-column page or a 2-page spread costs them more than a system with its own layout analysis.
 - **License tags were taken from Commons.** Apart from the exclusions above, author death dates were not checked.
 - **No handwriting, no tables, no born-digital PDFs.**

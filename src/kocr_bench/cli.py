@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None) -> None:
         exclusions = goldset.Exclusions.load(GOLD / "exclusions.json")
         goldset.collect(client(), exclusions, DATA / "collected", args.pages_per_book)
     elif args.command == "select":
-        chosen = goldset.select(DATA / "collected", GOLD)
+        chosen = goldset.select(DATA / "collected", GOLD, goldset.renderer(client(), DATA / "images"))
         for subset in ("modern", "old", "degraded"):
             print(subset, sum(r["subset"] == subset for r in chosen))
     elif args.command == "fetch":
