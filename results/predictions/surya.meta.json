@@ -1,0 +1,18 @@
+{
+ "system": "surya",
+ "label": "Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode",
+ "license": "code Apache-2.0; weights modified AI Pubs Open Rail-M",
+ "package": "surya-ocr==0.24.0",
+ "model": "datalab-to/surya-ocr-2.5-gguf",
+ "model_file": "surya-2.5-Q8_0.gguf",
+ "model_revision": "eb78671ae9af9bdddfac2e25507c55337b6098e2",
+ "backend": "llama.cpp llama-server",
+ "runs": [
+  {
+   "started": "2026-11-19T17:14:21+00:00",
+   "pages": 229,
+   "machine": "Darwin 27.0.0 arm64",
+   "python": "3.13.9"
+  }
+ ]
+}
