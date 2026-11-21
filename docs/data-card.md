@@ -1,16 +1,16 @@
 # Gold set data card
 
-`gold/pages.jsonl` holds 229 pages from 48 books on Kannada Wikisource. Every page has its proofread text, pinned to a revision, and a link to its scan with a SHA-256. The set was built on 19 November 2026 with `kocr-bench collect` and `kocr-bench select`. Every network request is logged locally to `data/requests.jsonl`.
+`gold/pages.jsonl` holds 235 pages from 48 books on Kannada Wikisource. Every page has its proofread text, pinned to a revision, and a link to its scan with a SHA-256. The pages were collected on 19 November 2026 and the subsets rebuilt on 22 November 2026, with `kocr-bench collect` and `kocr-bench select`. Every network request is logged locally to `data/requests.jsonl`.
 
 ## Subsets
 
 | Subset | Pages | Books | Printed | Reference characters | Scan licenses |
 |---|---|---|---|---|---|
-| modern | 70 | 11 | 1955 to 2024 | 96,790 | CC BY-SA 4.0 (48), CC BY-SA 3.0 (22) |
-| old | 122 | 34 | 1848 to 1948 | 142,395 | public domain (122) |
-| degraded | 37 | 12 | 1868 to 2024 | 50,153 | public domain (13), CC BY-SA 4.0 (18), CC BY-SA 3.0 (6) |
+| modern | 37 | 7 | 1965 to 2024 | 50,231 | CC BY-SA 3.0 (24), CC BY-SA 4.0 (13) |
+| old | 118 | 33 | 1848 to 1948 | 135,558 | public domain (118) |
+| degraded | 80 | 14 | 1868 to 2024 | 112,302 | CC BY-SA 4.0 (53), public domain (24), CC BY-SA 3.0 (3) |
 
-218 pages are validated (quality 4 on Wikisource: checked by a second proofreader) and 11 are proofread (quality 3).
+221 pages are validated (quality 4 on Wikisource: checked by a second proofreader) and 14 are proofread (quality 3).
 
 ## How books were chosen
 
@@ -37,13 +37,14 @@ The 176 pages of `kannada-ocr`'s own `wikisource-old` evaluation set are also le
 
 ## Subsets and the degraded rule
 
-Each page goes to exactly 1 subset. A page is **degraded** if its scan meets any of these limits, measured by `scan.py` without OCR on the thumbnail the Wikisource page view loads (500, 960 or 1280 pixels wide, chosen by Wikimedia):
+Each page goes to exactly 1 subset. A page is **degraded** if the 1280-pixel render the systems read meets either of these limits, measured by `scan.py` without OCR:
 
-- **low resolution**: the text line pitch is 19 pixels or less;
-- **faded or discolored**: the median paper gray level minus the median ink gray level is 120 or less (0 to 255 scale);
-- **speckled or broken type**: 22% or more of the ink blobs are 1 or 2 pixels.
+- **faded or discolored**: the median paper gray level minus the median ink gray level is 190 or less (0 to 255 scale). On the 373 eligible pages this measure has a clear gap: none falls between 183 and 203. Pages below it have gray paper or text showing through from the other side of the leaf.
+- **speckled or broken type**: 10% or more of the ink blobs are 1 or 2 pixels. This measure has no gap, so the limit is a judgment: about the 95th percentile, where thin strokes visibly break up.
 
-The limits were set by looking at scans on both sides of each one. Modern books whose thumbnails are 500 pixels wide but sharp stay in **modern**. Other pages go to **modern** if the book was printed in 1950 or later and to **old** otherwise. Of the 37 degraded pages, 27 are faded or discolored, 12 low resolution and 6 speckled; some meet more than 1 limit. All 12 low-resolution pages come from 500-pixel thumbnails, so the limit marks type that is small for the page's thumbnail. The systems read a 1280-pixel render of the same page, where those lines are about 2.5 times as far apart; 6 of the 12 meet no other limit.
+Other pages go to **modern** if the book was printed in 1950 or later and to **old** otherwise. Of the 80 degraded pages, 69 are faded or discolored and 15 speckled; 4 meet both limits. 56 of them come from 9 books printed in 1950 or later: many recent Wikisource scans have gray paper.
+
+The measures are taken on the render, not on the smaller thumbnail the page view loads, because shrinking a page lowers both measures and would make the subset depend on the thumbnail's size. Every system reads the same width, so resolution itself is not a limit.
 
 Then each book gives at most 8 modern, 4 old and 8 degraded pages, spread through the book. Old print has 3 times as many books as modern print, so it takes fewer pages from each.
 
@@ -56,18 +57,18 @@ Then each book gives at most 8 modern, 4 old and 8 degraded pages, spread throug
 
 ## Scans
 
-- Every system reads the page rendered 1280 pixels wide by Wikimedia's thumbnail service, from the book's PDF or DjVu file. The page view itself loads a smaller thumbnail, 500 pixels wide for 111 of the 229 pages, which is too small to be a fair test.
-- Each row records the render as `image_url`, `image_sha256`, `image_width` and `image_height`, and the page-view thumbnail the scan measures were taken on as `view_url` and `view_sha256`. `kocr-bench fetch` downloads the renders and refuses any file whose hash differs.
+- Every system reads the page rendered 1280 pixels wide by Wikimedia's thumbnail service, from the book's PDF or DjVu file. The page view itself loads a smaller thumbnail, 500 pixels wide for most modern books, which is too small to be a fair test.
+- Each row records the render as `image_url`, `image_sha256`, `image_width` and `image_height`, with its `scan_quality`. `kocr-bench fetch` downloads the renders and refuses any file whose hash differs.
 - Scans are not stored in this repository.
 
 ## Overlap with training text
 
-`kannada-ocr` rendered its synthetic training lines from a corpus of 400,000 lines from the Kannada Wikipedia and Wikisource dumps. `kocr-bench overlap` measures how much gold text that corpus contains, as shared 20-character windows with spaces removed: 0.12% of a page's windows on average, and at most 3.0% on any page (`results/corpus-overlap.json`). The real training lines come only from the excluded books.
+`kannada-ocr` rendered its synthetic training lines from a corpus of 400,000 lines from the Kannada Wikipedia and Wikisource dumps. `kocr-bench overlap` measures how much gold text that corpus contains, as shared 20-character windows with spaces removed: 0.11% of a page's windows on average, and at most 1.5% on any page (`results/corpus-overlap.json`). The real training lines come only from the excluded books.
 
 ## Known limits
 
-- **Few modern books.** Only 11 dated modern books have validated pages outside our training set. Modern results describe Wikisource scans of recent books, not clean office documents.
-- **Layout is part of the score.** Scores are page level, so reading order counts. Systems differ here: Tesseract's page mode 3 against mode 4 moves its degraded-page CER by about 3 points. EasyOCR and IndicPhotoOCR return word boxes, which `systems/layout.py` joins into lines for 1 column only, so a 2-column page or a 2-page spread costs them more than a system with its own layout analysis.
+- **Few modern books.** Only 12 dated books printed since 1950 give gold pages, and the clean pages of 7 of them make up the modern subset, so its intervals are wide. Modern results describe Wikisource scans of recent books, not clean office documents.
+- **Layout is part of the score.** Scores are page level, so reading order counts. Systems differ here: Tesseract's page mode 3 against mode 4 moves its degraded-page CER by several points. EasyOCR and IndicPhotoOCR return word boxes, which `systems/layout.py` joins into lines for 1 column only, so a 2-column page or a 2-page spread costs them more than a system with its own layout analysis.
 - **License tags were taken from Commons.** Apart from the exclusions above, author death dates were not checked.
 - **No handwriting, no tables, no born-digital PDFs.**
 

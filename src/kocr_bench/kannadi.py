@@ -26,7 +26,9 @@ def kannadi_normalizer(binary: Path, texts: Iterable[str], form: str = "canonica
         text=True,
         check=True,
     ).stdout.split("\n")
-    table = dict(zip(flat, out, strict=False))
+    if len(out) != len(flat) + 1:
+        raise ValueError(f"kannadi returned {len(out) - 1} lines for {len(flat)} texts")
+    table = dict(zip(flat, out[:-1], strict=True))
 
     def prepare(text: str) -> str:
         key = LINE_END_HYPHEN.sub("", text).replace("\n", " ").replace("\r", " ")

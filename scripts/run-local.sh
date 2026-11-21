@@ -24,8 +24,14 @@ fi
 uv sync --locked --extra easyocr --extra surya --extra vlm
 uv run kocr-bench fetch
 uv run kocr-bench models
+failed=""
 for system in "$@"; do
   echo "== $system"
-  ${HEAVY:-} perl -e 'alarm shift; exec @ARGV' "$(limit_for "$system")" uv run kocr-bench run "$system"
+  ${HEAVY:-} perl -e 'alarm shift; exec @ARGV' "$(limit_for "$system")" uv run kocr-bench run "$system" ||
+    failed="$failed $system"
 done
 uv run kocr-bench report
+if [ -n "$failed" ]; then
+  echo "stopped or failed, rerun to resume:$failed" >&2
+  exit 1
+fi

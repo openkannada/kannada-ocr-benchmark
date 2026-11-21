@@ -6,11 +6,11 @@ Nobody publishes independent numbers on how well OCR reads printed Kannada, and 
 
 ## The test
 
-229 pages from 48 books on Kannada Wikisource, where volunteers have typed and checked each page against its scan. The books were printed from 1848 to 2024. We split them 3 ways:
+235 pages from 48 books on Kannada Wikisource, where volunteers have typed and checked each page against its scan. The books were printed from 1848 to 2024. We split them 3 ways:
 
-- **Modern print:** 70 pages from 11 books printed from 1955 to 2024.
-- **Old print:** 122 pages from 34 books printed from 1848 to 1948, set in letterpress with older typefaces and spellings.
-- **Degraded scans:** 37 pages whose scans are faded, discolored, low resolution or speckled, picked by measuring the images.
+- **Modern print:** 37 pages from 7 books printed from 1965 to 2024.
+- **Old print:** 118 pages from 33 books printed from 1848 to 1948, set in letterpress with older typefaces and spellings.
+- **Degraded scans:** 80 pages from 14 books whose scans have gray paper, text showing through from the other side, or broken type, picked by measuring the images.
 
 Every system reads the same page images, rendered 1280 pixels wide from the scanned books. We compare each output with the volunteers' text and count the characters it gets wrong: the character error rate, or CER. 5% means about 1 wrong letter or sign in 20.
 
@@ -34,7 +34,7 @@ Google Gemini, Google Document AI and Sarvam Vision are next. Some services cann
 ## How we kept it fair
 
 - **No home advantage.** Our own model was trained on Wikisource books, so every book it learned from or was tuned on is left out of the test.
-- **Pages were picked without OCR.** Degraded pages were chosen by measuring each scan's resolution, contrast and speckle, never by how any system did on them.
+- **Pages were picked without OCR.** Degraded pages were chosen by measuring each page image's contrast and speckle, never by how any system did on them.
 - **The same rules for everyone.** Before counting errors, we treat text that looks identical in print as identical. For example, the digit ೦ and the anusvara ಂ count as the same, since volunteers often type one for the other. Rescoring with the stricter kannadi normalization changes no system's rank.
 - **Open data.** Every page records its source, its Wikisource revision and its license. The text is CC BY-SA, and the scans are public domain or CC BY-SA.
 

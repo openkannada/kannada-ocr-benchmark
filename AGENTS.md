@@ -35,7 +35,7 @@ src/kocr_bench/
   wikisource.py   index pages, page views, revisions, scans and their licenses, through /wiki/ only
   htmltext.py     plain text from HTML, 1 block per line
   goldset.py      book eligibility, page sampling, subsets, the gold files, checked downloads
-  scan.py         scan quality without OCR: line pitch, contrast, paper noise
+  scan.py         scan quality without OCR: contrast and speckle
   normalize.py    the one normalization used for scoring
   metrics.py      CER, WER, book-level bootstrap intervals, paired differences
   run.py          runs 1 system, resumable

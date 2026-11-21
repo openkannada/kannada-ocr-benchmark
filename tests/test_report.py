@@ -92,6 +92,11 @@ def test_kannadi_normalizer_maps_each_text_through_1_call(tmp_path):
     assert prepare("ಮನು-\nಷ್ಯ") == "ಮನುಷ್ಯ"
 
 
+def test_kannadi_normalizer_refuses_output_that_does_not_line_up(tmp_path):
+    with pytest.raises(ValueError):
+        kannadi_normalizer(fake_kannadi(tmp_path, "sed 's/ನಾಡು/ನಾ\\\nಡು/'"), ["ಕನ್ನಡ ನಾಡು", "ಹೊಸ"])
+
+
 def test_robustness_ranks_under_both_normalizations(tmp_path, monkeypatch):
     gold, results = write(
         tmp_path,
@@ -133,3 +138,4 @@ def test_private_systems_stay_out_of_the_public_tables(tmp_path):
     assert private["subsets"]["all"]["cer"] == 0
     assert private["cer_difference"]["all"][0] == 0
     assert (results / "private" / "lipignani.json").exists()
+    assert "lipignani" not in robustness(gold, results, fake_kannadi(tmp_path, "cat"))["systems"]

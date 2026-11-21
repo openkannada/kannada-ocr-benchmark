@@ -4,8 +4,8 @@
 """The gold set: proofread Kannada Wikisource pages with openly licensed scans.
 
 Building it has 2 steps. `collect` reads every index, keeps eligible books and fetches up to a
-fixed number of proofread pages from each, with their scans. `select` assigns each page to 1
-subset, downloads each chosen page rendered `RENDER_WIDTH` pixels wide and writes
+fixed number of proofread pages from each. `select` renders every eligible page `RENDER_WIDTH`
+pixels wide, assigns it to 1 subset from scan measures of that render, and writes
 `gold/pages.jsonl`. `fetch` downloads the renders listed there and checks them.
 """
 
@@ -32,8 +32,8 @@ MODERN_FROM = 1950
 """Books printed in 1950 or later are modern print; earlier ones are old print."""
 TEXT_LICENSE = "CC BY-SA 4.0"
 RENDER_WIDTH = 1280
-"""Every system reads each page rendered this wide. The page view shows narrower thumbnails, 500
-pixels wide for most modern books, and the scan measures are taken on those."""
+"""Every system reads each page rendered this wide, and the scan measures are taken on that render.
+The page view shows narrower thumbnails, 500 pixels wide for most modern books."""
 THUMB_WIDTH = re.compile(r"(/page\d+-)\d+(px-)")
 
 
@@ -136,7 +136,6 @@ def page_id(file: str, page: int) -> str:
 def collect(client: Client, exclusions: Exclusions, out: Path, pages_per_book: int) -> None:
     """Writes `books.json` (every index with a verdict) and `candidates.jsonl` under `out`."""
     out.mkdir(parents=True, exist_ok=True)
-    images = out / "images"
     books, candidates = [], []
     for title in list_indexes(client):
         index = read_index(client, title)
@@ -176,17 +175,11 @@ def collect(client: Client, exclusions: Exclusions, out: Path, pages_per_book: i
                 "revision": page.revision,
                 "permalink": page.permalink,
                 "image_url": page.image_url,
-                "image_width": page.image_width,
-                "image_height": page.image_height,
                 "scan_width": page.file_width,
                 "scan_height": page.file_height,
                 "problem": problem,
                 "text": page.text,
             }
-            if not problem:
-                path = client.download(page.image_url, image_path(images, page.image_url))
-                row["image_sha256"] = sha256(path)
-                row["scan_quality"] = measure(path).as_dict()
             candidates.append(row)
     (out / "books.json").write_text(json.dumps(books, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     with (out / "candidates.jsonl").open("w", encoding="utf-8") as f:
@@ -208,7 +201,8 @@ def render_url(thumb_url: str, width: int = RENDER_WIDTH) -> str:
 
 
 Render = Callable[[str], dict]
-"""Maps a page-view thumbnail URL to the `image_*` fields of the image the systems read."""
+"""Maps a page-view thumbnail URL to the `image_*` fields and `scan_quality` of the image the
+systems read."""
 
 
 def renderer(client: Client, images: Path, width: int = RENDER_WIDTH) -> Render:
@@ -217,7 +211,13 @@ def renderer(client: Client, images: Path, width: int = RENDER_WIDTH) -> Render:
         path = client.download(url, image_path(images, url))
         with Image.open(path) as image:
             w, h = image.size
-        return {"image_url": url, "image_sha256": sha256(path), "image_width": w, "image_height": h}
+        return {
+            "image_url": url,
+            "image_sha256": sha256(path),
+            "image_width": w,
+            "image_height": h,
+            "scan_quality": measure(path).as_dict(),
+        }
 
     return render
 
@@ -228,17 +228,15 @@ def sha256(path: Path) -> str:
 
 @dataclass(frozen=True)
 class DegradedRule:
-    """A page is degraded when any 1 measure is past its limit. The limits were set by looking at
-    the scans on both sides of each one."""
+    """A page is degraded when either measure of its 1280-pixel render is past its limit. Contrast
+    has no pages between 183 and 203, and the limit sits in that gap; speckle has no gap, and its
+    limit is about the 95th percentile, where broken strokes are plain to see."""
 
-    max_line_pitch: float = 19.0
-    max_contrast: float = 120.0
-    min_speckle: float = 0.22
+    max_contrast: float = 190.0
+    min_speckle: float = 0.10
 
     def reasons(self, quality: dict[str, float]) -> list[str]:
         out = []
-        if quality["line_pitch"] <= self.max_line_pitch:
-            out.append("low resolution")
         if quality["contrast"] <= self.max_contrast:
             out.append("faded or discolored")
         if quality["speckle"] >= self.min_speckle:
@@ -265,14 +263,15 @@ def select(
     rule: DegradedRule = DegradedRule(),
 ) -> list[dict]:
     """Assigns subsets and writes `gold/pages.jsonl` and `gold/books.json`, up to `per_book[subset]`
-    pages per book in each subset, spread through the book. Subsets come from the page-view
-    thumbnail; the systems read `render(thumbnail URL)`."""
+    pages per book in each subset, spread through the book. Subsets come from the scan measures of
+    `render(thumbnail URL)`, the image the systems read."""
     books = {b["file"]: b for b in json.loads((collected / "books.json").read_text(encoding="utf-8"))}
     rows = [json.loads(line) for line in (collected / "candidates.jsonl").open(encoding="utf-8")]
     groups: dict[tuple[str, str], dict[int, dict]] = {}
     for row in rows:
         if not (row["problem"] or page_problem(row["text"], tables=0)):
-            subset = subset_of(books[row["file"]]["year"], rule.reasons(row["scan_quality"]))
+            row = {**row, "render": render(row["image_url"])}
+            subset = subset_of(books[row["file"]]["year"], rule.reasons(row["render"]["scan_quality"]))
             groups.setdefault((row["file"], subset), {})[row["page"]] = row
     picked = [
         (subset, group[n])
@@ -282,7 +281,7 @@ def select(
     chosen: list[dict] = []
     for subset, row in sorted(picked, key=lambda p: (p[1]["file"], p[1]["page"])):
         book = books[row["file"]]
-        reasons = rule.reasons(row["scan_quality"])
+        reasons = rule.reasons(row["render"]["scan_quality"])
         chosen.append(
             {
                 "id": page_id(row["file"], row["page"]),
@@ -297,10 +296,7 @@ def select(
                 "text_license": TEXT_LICENSE,
                 "scan_license": ", ".join(book["scan_licenses"]),
                 "scan_license_page": book["license_page"],
-                **render(row["image_url"]),
-                "view_url": row["image_url"],
-                "view_sha256": row["image_sha256"],
-                "scan_quality": row["scan_quality"],
+                **row["render"],
                 "text": row["text"],
             }
         )

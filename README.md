@@ -2,7 +2,7 @@
 
 An independent benchmark of OCR for printed Kannada: modern print, pre-1950 print and degraded scans. Nobody else publishes independent numbers for Kannada print or old print.
 
-- **Gold set:** 229 proofread pages from 48 books on [Kannada Wikisource](https://kn.wikisource.org), printed from 1848 to 2024. The text is under CC BY-SA 4.0, and every scan is public domain or CC BY-SA. Each page is pinned to a Wikisource revision and a scan SHA-256, and records its source and license. Every system reads the page rendered 1280 pixels wide.
+- **Gold set:** 235 proofread pages from 48 books on [Kannada Wikisource](https://kn.wikisource.org), printed from 1848 to 2024. The text is under CC BY-SA 4.0, and every scan is public domain or CC BY-SA. Each page is pinned to a Wikisource revision and a scan SHA-256, and records its source and license. Every system reads the page rendered 1280 pixels wide.
 - **Systems:** stock Tesseract, Open Kannada's Tesseract fine-tune, EasyOCR, Surya, IndicPhotoOCR and dots.mocr, all run on 1 Mac. Gemini, Google Document AI and Sarvam Vision are paid services and wait on approval.
 - **Scoring:** character and word error rates after 1 shared normalization, per subset, with 95% intervals from resampling whole books.
 
@@ -16,11 +16,11 @@ Full tables, with word error rates and paired differences, are in [results/resul
 
 | Subset | Pages | Books | Printed | What it tests |
 |---|---|---|---|---|
-| modern | 70 | 11 | 1955 to 2024 | offset print |
-| old | 122 | 34 | 1848 to 1948 | letterpress, old typefaces and spellings |
-| degraded | 37 | 12 | 1868 to 2024 | faded, discolored, low-resolution or speckled scans |
+| modern | 37 | 7 | 1965 to 2024 | offset print |
+| old | 118 | 33 | 1848 to 1948 | letterpress, old typefaces and spellings |
+| degraded | 80 | 14 | 1868 to 2024 | gray or show-through paper, or broken type |
 
-Books that `kannada-ocr` trained or tuned on are left out, so the benchmark does not favor our own model. Degraded pages are chosen by measuring the scans, never by OCR output. [docs/data-card.md](docs/data-card.md) explains every choice and its limits, and `gold/books.json` lists every Wikisource book with proofread pages and why it is or is not used.
+Books that `kannada-ocr` trained or tuned on are left out, so the benchmark does not favor our own model. Degraded pages are chosen by measuring the 1280-pixel page images, never by OCR output. [docs/data-card.md](docs/data-card.md) explains every choice and its limits, and `gold/books.json` lists every Wikisource book with proofread pages and why it is or is not used.
 
 ## Normalization
 
@@ -32,7 +32,7 @@ Every reference and every output goes through the same steps before scoring (`sr
 4. A hyphen at the end of a printed line joins the word across the break.
 5. Whitespace collapsed.
 
-The kannadi normalization profile is in review ([openkannada/kannadi#50](https://github.com/openkannada/kannadi/pull/50)) and not yet released, so it is not the default here. `kocr-bench robustness <kannadi>` rescores every system with `kannadi normalize --form canonical` and compares the rankings.
+The kannadi normalization profile was merged in [openkannada/kannadi#50](https://github.com/openkannada/kannadi/pull/50) but is not in a release yet, so it is not the default here. `kocr-bench robustness <kannadi> --form <form>` rescores every public system with `kannadi normalize` and compares the rankings; `results/robustness-kannadi-*.json` hold the results for the `canonical` and `legacy` forms.
 
 ## Metrics
 
@@ -48,7 +48,7 @@ Scores are page level, so they include reading order and Wikisource conventions 
 ```sh
 uv sync --extra easyocr --extra surya --extra vlm
 ./scripts/indicphotoocr.sh               # IndicPhotoOCR's own environment
-uv run kocr-bench fetch                   # the 229 scans, checked against their SHA-256
+uv run kocr-bench fetch                   # the 235 page images, checked against their SHA-256
 uv run kocr-bench models                  # the 2 Tesseract models, checked
 ./scripts/run-local.sh                    # every local system, 1 at a time, with time limits
 uv run kocr-bench report                  # results/results.json and results/results.md

@@ -178,14 +178,16 @@ def markdown(out: dict, pages: list[dict]) -> str:
 
 
 def robustness(gold: Path, results: Path, binary: Path, form: str = "canonical") -> dict:
-    """CER of every scored system under `kannadi normalize --form <form>` instead of the
+    """CER of every publicly scored system under `kannadi normalize --form <form>` instead of the
     benchmark's normalization, with each system's rank under both."""
     from .kannadi import kannadi_normalizer
 
     pages = goldset.load(gold)
     systems = registry(Path("data/tessdata"))
     complete = {}
-    for key in systems:
+    for key, system in systems.items():
+        if system.details.get("private"):
+            continue
         predictions = load_predictions(results, key, pages)
         if predictions and all(p["id"] in predictions for p in pages):
             complete[key] = predictions

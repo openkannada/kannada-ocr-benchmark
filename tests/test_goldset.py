@@ -67,26 +67,24 @@ def test_page_problems():
 
 def test_degraded_rule_and_subsets():
     rule = DegradedRule()
-    clean = {"line_pitch": 40, "contrast": 200, "speckle": 0.05}
+    clean = {"contrast": 240, "speckle": 0.05}
     assert rule.reasons(clean) == []
-    assert rule.reasons({**clean, "line_pitch": 19}) == ["low resolution"]
-    assert rule.reasons({**clean, "line_pitch": 20}) == []
-    assert rule.reasons({**clean, "contrast": 120}) == ["faded or discolored"]
-    assert rule.reasons({**clean, "contrast": 121}) == []
-    assert rule.reasons({**clean, "speckle": 0.22}) == ["speckled or broken type"]
+    assert rule.reasons({**clean, "contrast": 190}) == ["faded or discolored"]
+    assert rule.reasons({**clean, "contrast": 191}) == []
+    assert rule.reasons({**clean, "speckle": 0.10}) == ["speckled or broken type"]
+    assert rule.reasons({**clean, "speckle": 0.099}) == []
     assert subset_of(1920, []) == "old"
     assert subset_of(1950, []) == "modern"
     assert subset_of(1990, ["faded"]) == "degraded"
 
 
-def test_scan_measures_line_pitch_and_contrast(tmp_path):
+def test_scan_measures_contrast_and_speckle(tmp_path):
     page = np.full((600, 400), 230, dtype=np.uint8)
     for top in range(40, 560, 30):
         page[top : top + 12, 50:350] = 30
     path = tmp_path / "page.png"
     Image.fromarray(page).save(path)
     q = measure(path)
-    assert q.line_pitch == 30
     assert q.contrast == 200
     assert q.speckle == 0
     page[100, 365] = 30
@@ -120,7 +118,7 @@ def test_select_caps_pages_per_book_and_subset(tmp_path):
         {"file": "New.pdf", "year": 1990, "scan_licenses": ["CC BY-SA 4.0"], "license_page": "u"},
     ]
     (collected / "books.json").write_text(json.dumps(books))
-    clean = {"line_pitch": 40, "contrast": 200, "speckle": 0.05}
+    clean = {"contrast": 240, "speckle": 0.05}
     faded = {**clean, "contrast": 100}
     rows = []
     for file in ("Old.djvu", "New.pdf"):
@@ -133,10 +131,7 @@ def test_select_caps_pages_per_book_and_subset(tmp_path):
                     "page_url": "p",
                     "permalink": "l",
                     "image_url": f"https://x/{file}/{n}.jpg",
-                    "image_sha256": "0" * 64,
-                    "image_width": 1280,
-                    "image_height": 2000,
-                    "scan_quality": faded if n == 6 else clean,
+                    "scan_quality": faded if n == 5 else clean,
                     "problem": "has a table" if n == 1 else "",
                     "text": "ಕನ್ನಡ ಸಾಹಿತ್ಯ " * 40 + ("ಕಚ್ಛವಾ೩ರವ ಗಳc" if n == 2 else ""),
                 }
@@ -144,7 +139,8 @@ def test_select_caps_pages_per_book_and_subset(tmp_path):
     (collected / "candidates.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
 
     def render(url):
-        return {"image_url": url + "?big", "image_sha256": "1" * 64, "image_width": 1280, "image_height": 9}
+        quality = faded if url.endswith("/6.jpg") else clean
+        return {"image_url": url + "?big", "image_sha256": "1" * 64, "scan_quality": quality}
 
     chosen = goldset.select(
         collected, tmp_path / "gold", render, per_book={"old": 3, "modern": 3, "degraded": 3}
@@ -157,9 +153,8 @@ def test_select_caps_pages_per_book_and_subset(tmp_path):
     assert [r["id"] for r in chosen] == [goldset.page_id(r["book"], r["page"]) for r in chosen]
     assert len({r["id"] for r in chosen}) == len(chosen)
     assert len(goldset.load(tmp_path / "gold")) == len(chosen)
-    first = chosen[0]
-    assert first["image_url"] == first["view_url"] + "?big"
-    assert (first["image_sha256"], first["view_sha256"]) == ("1" * 64, "0" * 64)
+    assert {r["page"] for r in chosen if r["subset"] == "degraded"} == {6}
+    assert chosen[0]["image_url"].endswith(".jpg?big") and chosen[0]["image_sha256"] == "1" * 64
 
 
 def test_the_systems_read_a_wider_render_of_the_page_view_thumbnail():
@@ -177,22 +172,6 @@ def test_each_image_url_has_its_own_file(tmp_path):
 
     small = "https://x/page5-500px-B.pdf.jpg"
     assert image_path(tmp_path, small) != image_path(tmp_path, small.replace("500px", "1280px"))
-
-
-def test_line_pitch_is_not_the_search_floor_on_pages_with_gaps():
-    from kocr_bench.scan import line_pitch
-
-    ink = np.zeros((1500, 400))
-    y, i = 100, 0
-    while y < 1300:
-        for _ in range((1, 2, 3)[i % 3]):
-            ink[y : y + 22, 60:340] = 1
-            y += 49
-        y += 49
-        i += 1
-    pitch = line_pitch(ink)
-    assert pitch > DegradedRule().max_line_pitch
-    assert pitch % 49 == 0
 
 
 def test_spread_leaves_out_the_first_and_last_twentieth():
