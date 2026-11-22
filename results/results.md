@@ -55,6 +55,18 @@ CER of the first system minus the second, on the same pages, in points. An inter
 | `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | old | -2.8 [-3.4, -2.2] |
 | `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | degraded | -2.3 [-3.1, -1.6] |
 | `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | all | -2.3 [-2.8, -1.8] |
+| `surya` minus `dots-mocr` | modern | -1.0 [-1.6, -0.1] |
+| `surya` minus `dots-mocr` | old | -1.1 [-1.6, -0.7] |
+| `surya` minus `dots-mocr` | degraded | -0.7 [-1.0, -0.3] |
+| `surya` minus `dots-mocr` | all | -0.9 [-1.2, -0.6] |
+| `surya` minus `tesseract-kan_ft_ofl3-psm4` | modern | -0.3 [-0.8, 0.0] |
+| `surya` minus `tesseract-kan_ft_ofl3-psm4` | old | -2.7 [-3.9, -1.8] |
+| `surya` minus `tesseract-kan_ft_ofl3-psm4` | degraded | -2.3 [-3.3, -1.5] |
+| `surya` minus `tesseract-kan_ft_ofl3-psm4` | all | -2.2 [-2.9, -1.6] |
+| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | modern | 0.7 [-0.1, 1.3] |
+| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | old | -1.6 [-2.9, -0.5] |
+| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | degraded | -1.7 [-2.7, -0.8] |
+| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | all | -1.3 [-2.0, -0.6] |
 
 ## Not scored
 

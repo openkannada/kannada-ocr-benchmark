@@ -757,6 +757,126 @@
     -0.02804387248127599,
     -0.01824054295043269
    ]
+  },
+  {
+   "a": "surya",
+   "b": "dots-mocr",
+   "subset": "modern",
+   "cer_difference": -0.009839461418953907,
+   "cer_difference_95": [
+    -0.01591238434957084,
+    -0.0006950374327303055
+   ]
+  },
+  {
+   "a": "surya",
+   "b": "dots-mocr",
+   "subset": "old",
+   "cer_difference": -0.011020646180419716,
+   "cer_difference_95": [
+    -0.016160190207296234,
+    -0.006524566921546904
+   ]
+  },
+  {
+   "a": "surya",
+   "b": "dots-mocr",
+   "subset": "degraded",
+   "cer_difference": -0.006682943346461606,
+   "cer_difference_95": [
+    -0.009777663318739804,
+    -0.003143583458168779
+   ]
+  },
+  {
+   "a": "surya",
+   "b": "dots-mocr",
+   "subset": "all",
+   "cer_difference": -0.009187492657055103,
+   "cer_difference_95": [
+    -0.01227148869756553,
+    -0.006237838177138917
+   ]
+  },
+  {
+   "a": "surya",
+   "b": "tesseract-kan_ft_ofl3-psm4",
+   "subset": "modern",
+   "cer_difference": -0.0028482651475919205,
+   "cer_difference_95": [
+    -0.007567464661367856,
+    7.643068692079688e-05
+   ]
+  },
+  {
+   "a": "surya",
+   "b": "tesseract-kan_ft_ofl3-psm4",
+   "subset": "old",
+   "cer_difference": -0.02742243841946366,
+   "cer_difference_95": [
+    -0.03855441411206155,
+    -0.01827251531746462
+   ]
+  },
+  {
+   "a": "surya",
+   "b": "tesseract-kan_ft_ofl3-psm4",
+   "subset": "degraded",
+   "cer_difference": -0.023310106392458077,
+   "cer_difference_95": [
+    -0.03274799343709814,
+    -0.014575262212983081
+   ]
+  },
+  {
+   "a": "surya",
+   "b": "tesseract-kan_ft_ofl3-psm4",
+   "subset": "all",
+   "cer_difference": -0.021731760124872025,
+   "cer_difference_95": [
+    -0.028710948080390652,
+    -0.015572818472856971
+   ]
+  },
+  {
+   "a": "dots-mocr",
+   "b": "tesseract-kan_ft_ofl3-psm4",
+   "subset": "modern",
+   "cer_difference": 0.006991196271361987,
+   "cer_difference_95": [
+    -0.0011377408424228935,
+    0.013171641791044773
+   ]
+  },
+  {
+   "a": "dots-mocr",
+   "b": "tesseract-kan_ft_ofl3-psm4",
+   "subset": "old",
+   "cer_difference": -0.016401792239043943,
+   "cer_difference_95": [
+    -0.02879254601461266,
+    -0.0050637295649764505
+   ]
+  },
+  {
+   "a": "dots-mocr",
+   "b": "tesseract-kan_ft_ofl3-psm4",
+   "subset": "degraded",
+   "cer_difference": -0.01662716304599647,
+   "cer_difference_95": [
+    -0.026705084507537162,
+    -0.008346932769737019
+   ]
+  },
+  {
+   "a": "dots-mocr",
+   "b": "tesseract-kan_ft_ofl3-psm4",
+   "subset": "all",
+   "cer_difference": -0.012544267467816922,
+   "cer_difference_95": [
+    -0.019955870297676877,
+    -0.005875022253872174
+   ]
   }
  ],
  "unsupported": [

@@ -19,6 +19,9 @@ SUBSETS = ("modern", "old", "degraded", "all")
 COMPARISONS = (
     ("tesseract-kan_ft_ofl3-psm3", "tesseract-kan-psm3"),
     ("tesseract-kan_ft_ofl3-psm4", "tesseract-kan-psm4"),
+    ("surya", "dots-mocr"),
+    ("surya", "tesseract-kan_ft_ofl3-psm4"),
+    ("dots-mocr", "tesseract-kan_ft_ofl3-psm4"),
 )
 
 
