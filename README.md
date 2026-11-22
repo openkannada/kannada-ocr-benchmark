@@ -8,7 +8,22 @@ An independent benchmark of OCR for printed Kannada: modern print, pre-1950 prin
 
 ## Results
 
-RESULTS_TABLE
+Character error rate (CER) and word error rate (WER) in percent, lower is better. Brackets give the 95% interval from resampling whole books. All systems ran on 1 Mac with Apple silicon.
+
+| System | Modern | Old | Degraded | All | WER, all | Seconds per page |
+|---|---|---|---|---|---|---|
+| Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | 2.5 | 4.7 | 3.7 | 4.0 [3.3, 4.8] | 24.6 | 26.3 |
+| dots.mocr, 8-bit MLX build | 3.5 | 5.8 | 4.4 | 4.9 [4.2, 5.7] | 25.7 | 78.4 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 2.8 | 7.4 | 6.1 | 6.1 [5.1, 7.4] | 34.2 | 1.7 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 2.9 | 8.8 | 8.9 | 7.8 [6.3, 9.8] | 36.8 | 1.6 |
+| Tesseract, stock kan (tessdata_best), page mode 4 | 3.6 | 10.2 | 8.4 | 8.4 [6.9, 10.1] | 39.7 | 1.7 |
+| Tesseract, stock kan (tessdata, the default install), page mode 4 | 3.7 | 10.4 | 8.5 | 8.6 [7.0, 10.3] | 39.8 | 1.1 |
+| Tesseract, stock kan (tessdata_best), page mode 3 | 3.7 | 11.8 | 11.3 | 10.3 [8.4, 12.6] | 42.4 | 1.7 |
+| Tesseract, stock kan (tessdata, the default install), page mode 3 | 3.8 | 11.9 | 11.4 | 10.4 [8.4, 12.7] | 42.5 | 1.3 |
+| EasyOCR 1.7.2, Kannada and English | 6.4 | 17.7 | 12.2 | 13.7 [11.7, 16.1] | 67.9 | 2.8 |
+| IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer | 9.7 | 16.1 | 12.9 | 13.8 [12.4, 15.3] | 76.5 | 13.2 |
+
+Lipi Gnani is run privately and its scores are held until its developers have seen them. Gemini, Google Document AI and Sarvam Vision are pending approval.
 
 Full tables, with word error rates and paired differences, are in [results/results.md](results/results.md). The write-up for the site is [docs/writeup.md](docs/writeup.md).
 

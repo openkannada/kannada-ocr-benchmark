@@ -1,0 +1,266 @@
+{
+ "form": "canonical",
+ "binary": "kannadi-pr50",
+ "systems": {
+  "tesseract-kan-psm3": {
+   "modern": {
+    "cer": 0.03698761104250488,
+    "cer_kannadi": 0.03832905242617924,
+    "rank_cer": 6,
+    "rank_cer_kannadi": 6
+   },
+   "old": {
+    "cer": 0.11825972703047839,
+    "cer_kannadi": 0.11909681227863046,
+    "rank_cer": 7,
+    "rank_cer_kannadi": 7
+   },
+   "degraded": {
+    "cer": 0.1128793684173008,
+    "cer_kannadi": 0.11403352512603096,
+    "rank_cer": 7,
+    "rank_cer_kannadi": 7
+   },
+   "all": {
+    "cer": 0.10253604336953055,
+    "cer_kannadi": 0.10357798380629293,
+    "rank_cer": 7,
+    "rank_cer_kannadi": 7
+   }
+  },
+  "tesseract-kan-psm4": {
+   "modern": {
+    "cer": 0.036370154961558376,
+    "cer_kannadi": 0.03771180534814726,
+    "rank_cer": 5,
+    "rank_cer_kannadi": 5
+   },
+   "old": {
+    "cer": 0.10235249828379087,
+    "cer_kannadi": 0.10317296340023613,
+    "rank_cer": 5,
+    "rank_cer_kannadi": 5
+   },
+   "degraded": {
+    "cer": 0.08358134478641313,
+    "cer_kannadi": 0.08485490852735272,
+    "rank_cer": 4,
+    "rank_cer_kannadi": 4
+   },
+   "all": {
+    "cer": 0.08416105805542035,
+    "cer_kannadi": 0.0852401037524705,
+    "rank_cer": 5,
+    "rank_cer_kannadi": 5
+   }
+  },
+  "tesseract-kan_tessdata-psm3": {
+   "modern": {
+    "cer": 0.038063179699637496,
+    "cer_kannadi": 0.039483901797981,
+    "rank_cer": 8,
+    "rank_cer_kannadi": 8
+   },
+   "old": {
+    "cer": 0.1189166845053996,
+    "cer_kannadi": 0.11975354191263282,
+    "rank_cer": 8,
+    "rank_cer_kannadi": 8
+   },
+   "degraded": {
+    "cer": 0.11433179477126512,
+    "cer_kannadi": 0.11531610167981901,
+    "rank_cer": 8,
+    "rank_cer_kannadi": 8
+   },
+   "all": {
+    "cer": 0.10356321646162367,
+    "cer_kannadi": 0.10455443816963461,
+    "rank_cer": 8,
+    "rank_cer_kannadi": 8
+   }
+  },
+  "tesseract-kan_tessdata-psm4": {
+   "modern": {
+    "cer": 0.037266462175835555,
+    "cer_kannadi": 0.0386874539553591,
+    "rank_cer": 7,
+    "rank_cer_kannadi": 7
+   },
+   "old": {
+    "cer": 0.10414621363666561,
+    "cer_kannadi": 0.10499557260920897,
+    "rank_cer": 6,
+    "rank_cer_kannadi": 6
+   },
+   "degraded": {
+    "cer": 0.08474863222426175,
+    "cer_kannadi": 0.08590590875892905,
+    "rank_cer": 5,
+    "rank_cer_kannadi": 5
+   },
+   "all": {
+    "cer": 0.08556754670112955,
+    "cer_kannadi": 0.08662928624877105,
+    "rank_cer": 6,
+    "rank_cer_kannadi": 6
+   }
+  },
+  "tesseract-kan_ft_ofl3-psm3": {
+   "modern": {
+    "cer": 0.028721666733059793,
+    "cer_kannadi": 0.029090257451765127,
+    "rank_cer": 3,
+    "rank_cer_kannadi": 3
+   },
+   "old": {
+    "cer": 0.08815778789869567,
+    "cer_kannadi": 0.08910123966942149,
+    "rank_cer": 4,
+    "rank_cer_kannadi": 4
+   },
+   "degraded": {
+    "cer": 0.08906135833051165,
+    "cer_kannadi": 0.08970019773055204,
+    "rank_cer": 6,
+    "rank_cer_kannadi": 6
+   },
+   "all": {
+    "cer": 0.07848139507561135,
+    "cer_kannadi": 0.07921360190861595,
+    "rank_cer": 4,
+    "rank_cer_kannadi": 4
+   }
+  },
+  "tesseract-kan_ft_ofl3-psm4": {
+   "modern": {
+    "cer": 0.028084292714018244,
+    "cer_kannadi": 0.028453099177667602,
+    "rank_cer": 2,
+    "rank_cer_kannadi": 2
+   },
+   "old": {
+    "cer": 0.0742509577554199,
+    "cer_kannadi": 0.0751844746162928,
+    "rank_cer": 3,
+    "rank_cer_kannadi": 3
+   },
+   "degraded": {
+    "cer": 0.06060093026571383,
+    "cer_kannadi": 0.06126975078825017,
+    "rank_cer": 3,
+    "rank_cer_kannadi": 3
+   },
+   "all": {
+    "cer": 0.06132827579261845,
+    "cer_kannadi": 0.06206692906780486,
+    "rank_cer": 3,
+    "rank_cer_kannadi": 3
+   }
+  },
+  "easyocr": {
+   "modern": {
+    "cer": 0.06409592478986575,
+    "cer_kannadi": 0.0646715648208988,
+    "rank_cer": 9,
+    "rank_cer_kannadi": 9
+   },
+   "old": {
+    "cer": 0.17714969034420142,
+    "cer_kannadi": 0.17762691853600945,
+    "rank_cer": 10,
+    "rank_cer_kannadi": 10
+   },
+   "degraded": {
+    "cer": 0.12211074082654644,
+    "cer_kannadi": 0.12280670502520619,
+    "rank_cer": 9,
+    "rank_cer_kannadi": 9
+   },
+   "all": {
+    "cer": 0.13736258203118443,
+    "cer_kannadi": 0.1379384397534369,
+    "rank_cer": 9,
+    "rank_cer_kannadi": 9
+   }
+  },
+  "surya": {
+   "modern": {
+    "cer": 0.025236027566426324,
+    "cer_kannadi": 0.025645620532425382,
+    "rank_cer": 1,
+    "rank_cer_kannadi": 1
+   },
+   "old": {
+    "cer": 0.04682851933595624,
+    "cer_kannadi": 0.047867473435655256,
+    "rank_cer": 1,
+    "rank_cer_kannadi": 1
+   },
+   "degraded": {
+    "cer": 0.03729082387325575,
+    "cer_kannadi": 0.03795179649785346,
+    "rank_cer": 1,
+    "rank_cer_kannadi": 1
+   },
+   "all": {
+    "cer": 0.039596515667746426,
+    "cer_kannadi": 0.0403869577909985,
+    "rank_cer": 1,
+    "rank_cer_kannadi": 1
+   }
+  },
+  "indicphotoocr": {
+   "modern": {
+    "cer": 0.09704019439907581,
+    "cer_kannadi": 0.11600262827788065,
+    "rank_cer": 10,
+    "rank_cer_kannadi": 10
+   },
+   "old": {
+    "cer": 0.16069622729252322,
+    "cer_kannadi": 0.17613636363636365,
+    "rank_cer": 9,
+    "rank_cer_kannadi": 9
+   },
+   "degraded": {
+    "cer": 0.12916792900040988,
+    "cer_kannadi": 0.145367582877603,
+    "rank_cer": 10,
+    "rank_cer_kannadi": 10
+   },
+   "all": {
+    "cer": 0.13809100216511974,
+    "cer_kannadi": 0.15441065442575425,
+    "rank_cer": 10,
+    "rank_cer_kannadi": 10
+   }
+  },
+  "dots-mocr": {
+   "modern": {
+    "cer": 0.03507548898538023,
+    "cer_kannadi": 0.03542201780060928,
+    "rank_cer": 4,
+    "rank_cer_kannadi": 4
+   },
+   "old": {
+    "cer": 0.05784916551637596,
+    "cer_kannadi": 0.058869539551357736,
+    "rank_cer": 2,
+    "rank_cer_kannadi": 2
+   },
+   "degraded": {
+    "cer": 0.04397376721971736,
+    "cer_kannadi": 0.044676416623617224,
+    "rank_cer": 2,
+    "rank_cer_kannadi": 2
+   },
+   "all": {
+    "cer": 0.04878400832480153,
+    "cer_kannadi": 0.049570997627652116,
+    "rank_cer": 2,
+    "rank_cer_kannadi": 2
+   }
+  }
+ }
+}
