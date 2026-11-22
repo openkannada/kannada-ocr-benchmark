@@ -15,25 +15,49 @@ Character error rate (CER) and word error rate (WER), in percent, after normaliz
 
 | System | modern | old | degraded | all | Seconds per page |
 |---|---|---|---|---|---|
+| Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | 2.5 [1.4, 3.9] | 4.7 [3.9, 5.5] | 3.7 [2.5, 5.4] | 4.0 [3.3, 4.8] | 26.3 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 2.8 [1.7, 4.3] | 7.4 [6.1, 9.1] | 6.1 [4.4, 8.1] | 6.1 [5.1, 7.4] | 1.67 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 2.9 [1.8, 4.4] | 8.8 [6.9, 11.1] | 8.9 [5.8, 12.6] | 7.8 [6.3, 9.8] | 1.65 |
+| Tesseract, stock kan (tessdata_best), page mode 4 | 3.6 [2.3, 5.6] | 10.2 [8.4, 12.5] | 8.4 [6.1, 10.9] | 8.4 [6.9, 10.1] | 1.66 |
+| Tesseract, stock kan (tessdata, the default install), page mode 4 | 3.7 [2.3, 5.8] | 10.4 [8.5, 12.8] | 8.5 [6.2, 11.1] | 8.6 [7.0, 10.3] | 1.1 |
+| Tesseract, stock kan (tessdata_best), page mode 3 | 3.7 [2.4, 5.6] | 11.8 [9.4, 14.7] | 11.3 [7.7, 15.5] | 10.3 [8.4, 12.6] | 1.73 |
+| Tesseract, stock kan (tessdata, the default install), page mode 3 | 3.8 [2.4, 5.9] | 11.9 [9.5, 14.8] | 11.4 [7.8, 15.6] | 10.4 [8.4, 12.7] | 1.26 |
+| EasyOCR 1.7.2, Kannada and English | 6.4 [4.7, 8.7] | 17.7 [15.4, 20.4] | 12.2 [9.4, 15.4] | 13.7 [11.7, 16.1] | 2.8 |
+| IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer | 9.7 [7.9, 11.9] | 16.1 [14.3, 17.9] | 12.9 [10.6, 15.5] | 13.8 [12.4, 15.3] | 13.24 |
 
 ## WER
 
 | System | modern | old | degraded | all | Seconds per page |
 |---|---|---|---|---|---|
+| Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | 14.8 [9.8, 21.2] | 30.8 [27.6, 34.4] | 21.7 [16.4, 27.7] | 24.6 [21.4, 28.3] | 26.3 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 16.3 [11.1, 23.9] | 43.1 [37.5, 49.5] | 31.5 [24.9, 38.1] | 34.2 [29.4, 39.6] | 1.67 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 16.4 [11.1, 24.3] | 45.4 [39.1, 52.1] | 35.5 [27.7, 43.3] | 36.8 [31.6, 42.6] | 1.65 |
+| Tesseract, stock kan (tessdata_best), page mode 4 | 19.6 [13.2, 29.0] | 49.1 [42.9, 55.9] | 37.3 [29.8, 44.8] | 39.7 [34.2, 45.7] | 1.66 |
+| Tesseract, stock kan (tessdata, the default install), page mode 4 | 19.5 [13.1, 28.9] | 49.4 [43.2, 56.1] | 37.4 [29.9, 44.9] | 39.8 [34.2, 45.8] | 1.1 |
+| Tesseract, stock kan (tessdata_best), page mode 3 | 19.8 [13.3, 29.4] | 51.7 [44.7, 58.8] | 41.3 [32.5, 50.0] | 42.4 [36.4, 48.8] | 1.73 |
+| Tesseract, stock kan (tessdata, the default install), page mode 3 | 19.8 [13.2, 29.7] | 51.8 [44.9, 58.8] | 41.3 [32.7, 49.9] | 42.5 [36.5, 48.9] | 1.26 |
+| EasyOCR 1.7.2, Kannada and English | 37.3 [30.1, 47.2] | 85.2 [77.9, 92.8] | 60.9 [50.2, 70.9] | 67.9 [60.2, 76.2] | 2.8 |
+| IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer | 59.3 [45.7, 75.1] | 90.6 [83.6, 98.7] | 67.8 [57.4, 78.0] | 76.5 [69.4, 84.2] | 13.24 |
+
+## Paired differences
+
+CER of the first system minus the second, on the same pages, in points. An interval that excludes 0 is a difference the resampling supports.
+
+| Systems | Subset | Difference |
+|---|---|---|
+| `tesseract-kan_ft_ofl3-psm3` minus `tesseract-kan-psm3` | modern | -0.8 [-1.3, -0.5] |
+| `tesseract-kan_ft_ofl3-psm3` minus `tesseract-kan-psm3` | old | -3.0 [-3.7, -2.4] |
+| `tesseract-kan_ft_ofl3-psm3` minus `tesseract-kan-psm3` | degraded | -2.4 [-3.2, -1.5] |
+| `tesseract-kan_ft_ofl3-psm3` minus `tesseract-kan-psm3` | all | -2.4 [-2.9, -1.9] |
+| `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | modern | -0.8 [-1.3, -0.5] |
+| `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | old | -2.8 [-3.4, -2.2] |
+| `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | degraded | -2.3 [-3.1, -1.6] |
+| `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | all | -2.3 [-2.8, -1.8] |
 
 ## Not scored
 
 | System | Status |
 |---|---|
-| Tesseract, stock kan (tessdata_best), page mode 3 | incomplete: 12 of 235 pages missing |
-| Tesseract, stock kan (tessdata_best), page mode 4 | incomplete: 12 of 235 pages missing |
-| Tesseract, stock kan (tessdata, the default install), page mode 3 | incomplete: 12 of 235 pages missing |
-| Tesseract, stock kan (tessdata, the default install), page mode 4 | incomplete: 12 of 235 pages missing |
-| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | incomplete: 12 of 235 pages missing |
-| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | incomplete: 12 of 235 pages missing |
-| EasyOCR 1.7.2, Kannada and English | incomplete: 12 of 235 pages missing |
-| Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | incomplete: 12 of 235 pages missing |
-| IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer | incomplete: 12 of 235 pages missing |
 | dots.mocr, 8-bit MLX build | not run yet |
 | Lipi Gnani (MILE lab, IISc), private run | run privately; scores are held until its developers have seen them |
 | Google Gemini (vision, prompted to transcribe) | pending: needs approved spend and an API key |

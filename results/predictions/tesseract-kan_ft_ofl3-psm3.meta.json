@@ -12,6 +12,13 @@
    "machine": "Darwin 27.0.0 arm64",
    "python": "3.13.9",
    "tesseract": "tesseract 5.5.4 leptonica-1.87.0"
+  },
+  {
+   "started": "2026-11-21T23:14:30+00:00",
+   "pages": 12,
+   "machine": "Darwin 27.2.0 arm64",
+   "python": "3.13.9",
+   "tesseract": "tesseract 5.5.4 leptonica-1.87.0"
   }
  ]
 }
