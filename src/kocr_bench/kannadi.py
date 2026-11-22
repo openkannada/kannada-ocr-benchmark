@@ -26,7 +26,7 @@ def kannadi_normalizer(binary: Path, texts: Iterable[str], form: str = "canonica
         text=True,
         check=True,
     ).stdout.split("\n")
-    if len(out) != len(flat) + 1:
+    if len(out) != len(flat) + 1 or out[-1] != "":
         raise ValueError(f"kannadi returned {len(out) - 1} lines for {len(flat)} texts")
     table = dict(zip(flat, out[:-1], strict=True))
 

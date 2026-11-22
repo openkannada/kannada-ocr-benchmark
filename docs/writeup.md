@@ -33,9 +33,10 @@ Both Tesseract rows use page mode 4, which treats the page as 1 column of text. 
 
 - **Surya reads Kannada best.** It gets about 1 character in 25 wrong over all pages. It beats dots.mocr on every subset, and Tesseract on old print and degraded scans. On modern print, Surya and Tesseract with the Open Kannada model are within half a point of each other.
 - **Accuracy costs time.** On 1 Mac, Surya takes 26 seconds a page and dots.mocr 78. Tesseract takes under 2. A 300-page book is about 2 hours for Surya and under 10 minutes for Tesseract.
-- **The Open Kannada model cuts Tesseract's errors by about a quarter**, from 8.4% to 6.1% over all pages. It is better on every subset, and most of all on old print, from 10.2% to 7.4%.
-- **Old print is the hardest test for every system.** Every system makes more errors on books printed before 1950 than on modern print or degraded scans.
+- **The Open Kannada model cuts Tesseract's errors by about a quarter**, from 8.4% to 6.1% over all pages. It is better on every subset. On old print, for example, it goes from 10.2% to 7.4%.
+- **Old print is the hardest test.** Every system in the table makes the most errors on books printed before 1950.
 - **Words fare worse than letters.** 1 wrong sign spoils a whole word, and Kannada words are long. Even Surya gets about 1 word in 4 wrong.
+
 ## Paid services
 
 Google Gemini, Google Document AI and Sarvam Vision are next. Some services cannot be tested because they do not read Kannada at all:
@@ -47,7 +48,7 @@ Google Gemini, Google Document AI and Sarvam Vision are next. Some services cann
 
 - **No home advantage.** Our own model was trained on Wikisource books, so every book it learned from or was tuned on is left out of the test.
 - **Pages were picked without OCR.** Degraded pages were chosen by measuring each page image's contrast and speckle, never by how any system did on them.
-- **The same rules for everyone.** Before counting errors, we treat text that looks identical in print as identical. For example, the digit ೦ and the anusvara ಂ count as the same, since volunteers often type one for the other. Rescoring with the kannadi normalizer changes no system's rank. Its canonical form keeps ೦ and ಂ apart, which adds 1.6 points to IndicPhotoOCR, since it often writes ೦ for the anusvara, and at most 0.1 to every other system.
+- **The same rules for everyone.** Before counting errors, we treat text that looks identical in print as identical. For example, the digit ೦ and the anusvara ಂ count as the same, since volunteers often type one for the other. Rescoring with the kannadi normalizer changes no system's rank. Its canonical form keeps ೦ and ಂ apart, which adds about 1.6 points to IndicPhotoOCR, since it often writes ೦ for the anusvara, and at most 0.15 to every other system.
 - **Open data.** Every page records its source, its Wikisource revision and its license. The text is CC BY-SA, and the scans are public domain or CC BY-SA.
 
 ## What the numbers do not cover

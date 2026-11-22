@@ -229,7 +229,7 @@ def sha256(path: Path) -> str:
 @dataclass(frozen=True)
 class DegradedRule:
     """A page is degraded when either measure of its 1280-pixel render is past its limit. Contrast
-    has no pages between 183 and 203, and the limit sits in that gap; speckle has no gap, and its
+    has no pages strictly between 183 and 203, and the limit sits in that gap; speckle has no gap, and its
     limit is about the 95th percentile, where broken strokes are plain to see."""
 
     max_contrast: float = 190.0

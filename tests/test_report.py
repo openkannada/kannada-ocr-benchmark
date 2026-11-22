@@ -95,6 +95,9 @@ def test_kannadi_normalizer_maps_each_text_through_1_call(tmp_path):
 def test_kannadi_normalizer_refuses_output_that_does_not_line_up(tmp_path):
     with pytest.raises(ValueError):
         kannadi_normalizer(fake_kannadi(tmp_path, "sed 's/ನಾಡು/ನಾ\\\nಡು/'"), ["ಕನ್ನಡ ನಾಡು", "ಹೊಸ"])
+    split_and_unterminated = "sed 's/ನಾಡು/ನಾ\\\nಡು/' | perl -pe 'chomp if eof'"
+    with pytest.raises(ValueError):
+        kannadi_normalizer(fake_kannadi(tmp_path, split_and_unterminated), ["ಕನ್ನಡ ನಾಡು", "ಹೊಸ"])
 
 
 def test_robustness_ranks_under_both_normalizations(tmp_path, monkeypatch):

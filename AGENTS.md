@@ -14,8 +14,8 @@ uv run pytest                            # offline tests, under 5 seconds
 uv run ruff check . && uv run ruff format --check .
 uvx reuse lint                           # every file has a license
 
-uv run kocr-bench collect                # read Wikisource, fetch candidate pages and scans (about 30 minutes)
-uv run kocr-bench select                 # assign subsets, write gold/pages.jsonl and gold/books.json
+uv run kocr-bench collect                # read Wikisource and fetch candidate pages (about 30 minutes)
+uv run kocr-bench select                 # render and measure each eligible page, assign subsets, write the gold files
 uv run kocr-bench fetch                  # download the gold scans and check their SHA-256
 uv run kocr-bench models                 # fetch the pinned Tesseract models
 uv run kocr-bench systems                # list the systems

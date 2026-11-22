@@ -39,7 +39,7 @@ The 176 pages of `kannada-ocr`'s own `wikisource-old` evaluation set are also le
 
 Each page goes to exactly 1 subset. A page is **degraded** if the 1280-pixel render the systems read meets either of these limits, measured by `scan.py` without OCR:
 
-- **faded or discolored**: the median paper gray level minus the median ink gray level is 190 or less (0 to 255 scale). On the 373 eligible pages this measure has a clear gap: none falls between 183 and 203. Pages below it have gray paper or text showing through from the other side of the leaf.
+- **faded or discolored**: the median paper gray level minus the median ink gray level is 190 or less (0 to 255 scale). On the 373 eligible pages this measure has a clear gap: none falls strictly between 183 and 203. Pages below it have gray paper or text showing through from the other side of the leaf.
 - **speckled or broken type**: 10% or more of the ink blobs are 1 or 2 pixels. This measure has no gap, so the limit is a judgment: about the 95th percentile, where thin strokes visibly break up.
 
 Other pages go to **modern** if the book was printed in 1950 or later and to **old** otherwise. Of the 80 degraded pages, 69 are faded or discolored and 15 speckled; 4 meet both limits. 56 of them come from 9 books printed in 1950 or later: many recent Wikisource scans have gray paper.

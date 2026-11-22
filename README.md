@@ -64,7 +64,7 @@ Scores are page level, so they include reading order and Wikisource conventions 
 uv sync --extra easyocr --extra surya --extra vlm
 ./scripts/indicphotoocr.sh               # IndicPhotoOCR's own environment
 uv run kocr-bench fetch                   # the 235 page images, checked against their SHA-256
-uv run kocr-bench models                  # the 2 Tesseract models, checked
+uv run kocr-bench models                  # the 3 Tesseract models, checked
 ./scripts/run-local.sh                    # every local system, 1 at a time, with time limits
 uv run kocr-bench report                  # results/results.json and results/results.md
 ```
