@@ -47,7 +47,7 @@ Every reference and every output goes through the same steps before scoring (`sr
 4. A hyphen at the end of a printed line joins the word across the break.
 5. Whitespace collapsed.
 
-The kannadi normalization profile was merged in [openkannada/kannadi#50](https://github.com/openkannada/kannadi/pull/50) but is not in a release yet, so it is not the default here. `kocr-bench robustness <kannadi> --form <form>` rescores every public system with `kannadi normalize` and compares the rankings; `results/robustness-kannadi-*.json` hold the results for the `canonical` and `legacy` forms.
+The default here is this repository's own normalization, since the kannadi normalization profile ([openkannada/kannadi#50](https://github.com/openkannada/kannadi/pull/50)) has not been released yet. `kocr-bench robustness <kannadi> --form <form>` rescores every public system with `kannadi normalize` and compares the rankings; `results/robustness-kannadi-*.json` hold the results for the `canonical` and `legacy` forms.
 
 ## Metrics
 
@@ -78,6 +78,13 @@ Gemini, Google Document AI and Sarvam Vision are listed in `src/kocr_bench/syste
 - Azure AI Document Intelligence (Read) lists no Kannada for printed text.
 - Apple's Vision framework on macOS 27 lists Hindi and Marathi but not Kannada.
 
+## Related
+
+- [kannada-ocr](https://github.com/openkannada/kannada-ocr): the fine-tuned Tesseract model `kan_ft_ofl3` scored here, with its own training benchmark.
+- [kannadi](https://github.com/openkannada/kannadi): the Kannada normalization profile used in the robustness check.
+- [kannada-test-corpus](https://github.com/openkannada/kannada-test-corpus): every Kannada test set across Open Kannada, with source and license.
+- [openkannada.org/ocr](https://openkannada.org/ocr/): the OCR page on the site.
+
 ## License
 
 Code: [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Copyright 2026 The Open Kannada Authors.
@@ -87,5 +94,7 @@ Code: [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Copyri
 - The scans are not stored here. Each keeps its own license, recorded per page.
 
 [DATA-LICENSE.md](DATA-LICENSE.md) has the details, [NOTICE.md](NOTICE.md) the credits, and [LICENSES/](LICENSES) the full license texts; [REUSE.toml](REUSE.toml) covers every file. Contributions are welcome under the [DCO](CONTRIBUTING.md). The name Open Kannada is covered by [TRADEMARKS.md](TRADEMARKS.md).
+
+Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers.
 
 Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers.
