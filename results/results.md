@@ -16,6 +16,7 @@ Character error rate (CER) and word error rate (WER), in percent, after normaliz
 | System | modern | old | degraded | all | Seconds per page |
 |---|---|---|---|---|---|
 | Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | 2.5 [1.4, 3.9] | 4.7 [3.9, 5.5] | 3.7 [2.5, 5.4] | 4.0 [3.3, 4.8] | 26.3 |
+| dots.mocr, 8-bit MLX build | 3.5 [2.7, 4.6] | 5.8 [5.0, 6.6] | 4.4 [3.2, 6.1] | 4.9 [4.2, 5.7] | 78.37 |
 | Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 2.8 [1.7, 4.3] | 7.4 [6.1, 9.1] | 6.1 [4.4, 8.1] | 6.1 [5.1, 7.4] | 1.67 |
 | Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 2.9 [1.8, 4.4] | 8.8 [6.9, 11.1] | 8.9 [5.8, 12.6] | 7.8 [6.3, 9.8] | 1.65 |
 | Tesseract, stock kan (tessdata_best), page mode 4 | 3.6 [2.3, 5.6] | 10.2 [8.4, 12.5] | 8.4 [6.1, 10.9] | 8.4 [6.9, 10.1] | 1.66 |
@@ -30,6 +31,7 @@ Character error rate (CER) and word error rate (WER), in percent, after normaliz
 | System | modern | old | degraded | all | Seconds per page |
 |---|---|---|---|---|---|
 | Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | 14.8 [9.8, 21.2] | 30.8 [27.6, 34.4] | 21.7 [16.4, 27.7] | 24.6 [21.4, 28.3] | 26.3 |
+| dots.mocr, 8-bit MLX build | 15.5 [11.6, 21.6] | 32.6 [29.7, 35.7] | 22.1 [16.4, 28.4] | 25.7 [22.3, 29.5] | 78.37 |
 | Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 16.3 [11.1, 23.9] | 43.1 [37.5, 49.5] | 31.5 [24.9, 38.1] | 34.2 [29.4, 39.6] | 1.67 |
 | Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 16.4 [11.1, 24.3] | 45.4 [39.1, 52.1] | 35.5 [27.7, 43.3] | 36.8 [31.6, 42.6] | 1.65 |
 | Tesseract, stock kan (tessdata_best), page mode 4 | 19.6 [13.2, 29.0] | 49.1 [42.9, 55.9] | 37.3 [29.8, 44.8] | 39.7 [34.2, 45.7] | 1.66 |
@@ -58,7 +60,6 @@ CER of the first system minus the second, on the same pages, in points. An inter
 
 | System | Status |
 |---|---|
-| dots.mocr, 8-bit MLX build | not run yet |
 | Lipi Gnani (MILE lab, IISc), private run | run privately; scores are held until its developers have seen them |
 | Google Gemini (vision, prompted to transcribe) | pending: needs approved spend and an API key |
 | Google Document AI, Enterprise Document OCR | pending: needs approved spend and an API key |

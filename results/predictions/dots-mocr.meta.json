@@ -1,0 +1,29 @@
+{
+ "system": "dots-mocr",
+ "label": "dots.mocr, 8-bit MLX build",
+ "license": "MIT, with a supplementary agreement",
+ "model": "mlx-community/dots.mocr-8bit",
+ "model_revision": "6d9e750ba44cf99e3c608cfdf47e59df209dce13",
+ "package": "mlx-vlm==0.8.0",
+ "prompt": "Extract the text content from this image.",
+ "runs": [
+  {
+   "started": "2026-11-19T19:35:18+00:00",
+   "pages": 229,
+   "machine": "Darwin 27.0.0 arm64",
+   "python": "3.13.9"
+  },
+  {
+   "started": "2026-11-21T22:52:58+00:00",
+   "pages": 181,
+   "machine": "Darwin 27.2.0 arm64",
+   "python": "3.13.9"
+  },
+  {
+   "started": "2026-11-21T23:36:18+00:00",
+   "pages": 177,
+   "machine": "Darwin 27.2.0 arm64",
+   "python": "3.13.9"
+  }
+ ]
+}
