@@ -1,0 +1,45 @@
+[project]
+name = "kannada-ocr-benchmark"
+version = "0.1.0"
+description = "An independent benchmark of Kannada OCR on modern print, pre-1950 print and degraded scans"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+authors = [{ name = "The Open Kannada Authors" }]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.2",
+    "pillow>=11.3",
+    "scipy>=1.16",
+    "rapidfuzz>=3.14.6",
+]
+
+[project.optional-dependencies]
+easyocr = ["easyocr==1.7.2"]
+surya = ["surya-ocr==0.24.0"]
+vlm = ["mlx-vlm==0.8.0; sys_platform == 'darwin'"]
+
+[project.scripts]
+kocr-bench = "kocr_bench.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.5"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kocr_bench"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# Kannada digits and letters in strings are intended.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

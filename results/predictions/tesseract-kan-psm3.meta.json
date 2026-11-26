@@ -1,0 +1,24 @@
+{
+ "system": "tesseract-kan-psm3",
+ "label": "Tesseract, stock kan (tessdata_best), page mode 3",
+ "license": "Apache-2.0",
+ "model": "kan",
+ "model_sha256": "6f195e0f33f0ec5118c97eff777ed70ac453d67c32bf06a43f79dab875f8ebfe",
+ "psm": "3",
+ "runs": [
+  {
+   "started": "2026-11-19T16:32:13+00:00",
+   "pages": 229,
+   "machine": "Darwin 27.0.0 arm64",
+   "python": "3.13.9",
+   "tesseract": "tesseract 5.5.4 leptonica-1.87.0"
+  },
+  {
+   "started": "2026-11-21T23:10:49+00:00",
+   "pages": 12,
+   "machine": "Darwin 27.2.0 arm64",
+   "python": "3.13.9",
+   "tesseract": "tesseract 5.5.4 leptonica-1.87.0"
+  }
+ ]
+}

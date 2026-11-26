@@ -1,0 +1,18 @@
+version = 1
+SPDX-PackageName = "kannada-ocr-benchmark"
+SPDX-PackageDownloadLocation = "https://github.com/openkannada/kannada-ocr-benchmark"
+
+[[annotations]]
+path = ["pyproject.toml", "uv.lock", ".gitignore", ".github/**"]
+SPDX-FileCopyrightText = "2026 The Open Kannada Authors"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = ["**/*.md", "gold/exclusions.json", "results/*.json", "results/private/*.json"]
+SPDX-FileCopyrightText = "2026 The Open Kannada Authors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["gold/pages.jsonl", "gold/books.json", "results/predictions/**"]
+SPDX-FileCopyrightText = ["Kannada Wikisource contributors", "2026 The Open Kannada Authors"]
+SPDX-License-Identifier = "CC-BY-SA-4.0"
