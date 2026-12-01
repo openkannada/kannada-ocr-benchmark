@@ -82,7 +82,6 @@ Gemini, Google Document AI and Sarvam Vision are listed in `src/kocr_bench/syste
 
 - [kannada-ocr](https://github.com/openkannada/kannada-ocr): the fine-tuned Tesseract model `kan_ft_ofl3` scored here, with its own training benchmark.
 - [kannadi](https://github.com/openkannada/kannadi): the Kannada normalization profile used in the robustness check.
-- [kannada-test-corpus](https://github.com/openkannada/kannada-test-corpus): every Kannada test set across Open Kannada, with source and license.
 - [openkannada.org/ocr](https://openkannada.org/ocr/): the OCR page on the site.
 
 ## License
