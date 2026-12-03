@@ -9,7 +9,7 @@ This repository includes or is built from the third-party material below.
 | [Kannada Wikisource](https://kn.wikisource.org), by its contributors | CC BY-SA 4.0 | Reference text of the gold pages, and book details | Yes, in `gold/` (CC BY-SA 4.0) |
 | Scans on [Wikimedia Commons](https://commons.wikimedia.org) and Kannada Wikisource | Public domain or CC BY-SA, per book | The images every system reads | No. Downloaded and checked by SHA-256. |
 | [Tesseract](https://github.com/tesseract-ocr/tesseract) and its [`kan` model](https://github.com/tesseract-ocr/tessdata_best) | Apache-2.0 | A system under test | No |
-| [kannada-ocr](https://github.com/openkannada/kannada-ocr) `kan_ft_ofl3` (v0.2.0) | Apache-2.0 | A system under test | No |
+| [kannada-ocr](https://github.com/openkannada/kannada-ocr) `kan_ft_ofl3` (v0.2.0) and `kan_ft_ofl4` (v0.3.0 release candidate) | Apache-2.0 | Systems under test | No |
 | [EasyOCR](https://github.com/JaidedAI/EasyOCR) 1.7.2 | Apache-2.0 | A system under test | No |
 | [Surya](https://github.com/datalab-to/surya) 0.24.0 and the Surya 2.5 weights | Code Apache-2.0; weights modified AI Pubs Open Rail-M | A system under test | No |
 | [IndicPhotoOCR](https://github.com/Bhashini-IITJ/IndicPhotoOCR) at commit `0f4c2714`, by IIT Jodhpur | MIT | A system under test, in its own environment | No |

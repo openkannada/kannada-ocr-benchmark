@@ -22,6 +22,9 @@ COMPARISONS = (
     ("surya", "dots-mocr"),
     ("surya", "tesseract-kan_ft_ofl3-psm4"),
     ("dots-mocr", "tesseract-kan_ft_ofl3-psm4"),
+    ("tesseract-kan_ft_ofl4-psm3", "tesseract-kan_ft_ofl3-psm3"),
+    ("tesseract-kan_ft_ofl4-psm4", "tesseract-kan_ft_ofl3-psm4"),
+    ("surya", "tesseract-kan_ft_ofl4-psm4"),
 )
 
 
@@ -47,7 +50,8 @@ def summarize(scores: list[PageScore]) -> dict:
 
 
 def pct(x: float) -> str:
-    return f"{100 * x:.1f}"
+    # + 0.0 turns -0.0 into 0.0, so a difference that rounds to 0 prints without a sign
+    return f"{round(100 * x, 1) + 0.0:.1f}"
 
 
 def report(gold: Path, results: Path) -> dict:

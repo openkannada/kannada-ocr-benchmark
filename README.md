@@ -3,7 +3,7 @@
 An independent benchmark of OCR for printed Kannada: modern print, pre-1950 print and degraded scans. Nobody else publishes independent numbers for Kannada print or old print.
 
 - **Gold set:** 235 proofread pages from 48 books on [Kannada Wikisource](https://kn.wikisource.org), printed from 1848 to 2024. The text is under CC BY-SA 4.0, and every scan is public domain or CC BY-SA. Each page is pinned to a Wikisource revision and a scan SHA-256, and records its source and license. Every system reads the page rendered 1280 pixels wide.
-- **Systems:** stock Tesseract, Open Kannada's Tesseract fine-tune, EasyOCR, Surya, IndicPhotoOCR and dots.mocr, all run on 1 Mac. Gemini, Google Document AI and Sarvam Vision are paid services and wait on approval.
+- **Systems:** stock Tesseract, Open Kannada's Tesseract fine-tunes, EasyOCR, Surya, IndicPhotoOCR and dots.mocr, all run on 1 Mac. Gemini, Google Document AI and Sarvam Vision are paid services and wait on approval.
 - **Scoring:** character and word error rates after 1 shared normalization, per subset, with 95% intervals from resampling whole books.
 
 ## Results
@@ -14,12 +14,14 @@ Character error rate (CER) and word error rate (WER) in percent, lower is better
 |---|---|---|---|---|---|---|
 | Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | 2.5 | 4.7 | 3.7 | 4.0 [3.3, 4.8] | 24.6 | 26.3 |
 | dots.mocr, 8-bit MLX build | 3.5 | 5.8 | 4.4 | 4.9 [4.2, 5.7] | 25.7 | 78.4 |
-| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 2.8 | 7.4 | 6.1 | 6.1 [5.1, 7.4] | 34.2 | 1.7 |
-| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 2.9 | 8.8 | 8.9 | 7.8 [6.3, 9.8] | 36.8 | 1.6 |
-| Tesseract, stock kan (tessdata_best), page mode 4 | 3.6 | 10.2 | 8.4 | 8.4 [6.9, 10.1] | 39.7 | 1.7 |
-| Tesseract, stock kan (tessdata, the default install), page mode 4 | 3.7 | 10.4 | 8.5 | 8.6 [7.0, 10.3] | 39.8 | 1.1 |
-| Tesseract, stock kan (tessdata_best), page mode 3 | 3.7 | 11.8 | 11.3 | 10.3 [8.4, 12.6] | 42.4 | 1.7 |
-| Tesseract, stock kan (tessdata, the default install), page mode 3 | 3.8 | 11.9 | 11.4 | 10.4 [8.4, 12.7] | 42.5 | 1.3 |
+| Tesseract, Open Kannada kan_ft_ofl4 (v0.3.0 release candidate), page mode 4 | 2.7 | 6.9 | 5.7 | 5.8 [4.8, 6.9] | 32.3 | 1.2 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 2.7 | 7.4 | 5.9 | 6.1 [5.0, 7.3] | 33.9 | 1.2 |
+| Tesseract, Open Kannada kan_ft_ofl4 (v0.3.0 release candidate), page mode 3 | 2.8 | 8.4 | 8.6 | 7.5 [6.0, 9.4] | 35.1 | 1.2 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 2.8 | 8.8 | 8.9 | 7.8 [6.3, 9.8] | 36.7 | 1.2 |
+| Tesseract, stock kan (tessdata_best), page mode 4 | 3.6 | 10.2 | 8.2 | 8.4 [6.9, 10.0] | 39.6 | 1.1 |
+| Tesseract, stock kan (tessdata, the default install), page mode 4 | 3.7 | 10.4 | 8.3 | 8.5 [7.0, 10.2] | 39.9 | 0.7 |
+| Tesseract, stock kan (tessdata_best), page mode 3 | 3.6 | 11.8 | 11.2 | 10.2 [8.3, 12.5] | 42.5 | 1.1 |
+| Tesseract, stock kan (tessdata, the default install), page mode 3 | 3.7 | 12.0 | 11.2 | 10.3 [8.4, 12.6] | 42.8 | 0.7 |
 | EasyOCR 1.7.2, Kannada and English | 6.4 | 17.7 | 12.2 | 13.7 [11.7, 16.1] | 67.9 | 2.8 |
 | IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer | 9.7 | 16.1 | 12.9 | 13.8 [12.4, 15.3] | 76.5 | 13.2 |
 
@@ -64,7 +66,7 @@ Scores are page level, so they include reading order and Wikisource conventions 
 uv sync --extra easyocr --extra surya --extra vlm
 ./scripts/indicphotoocr.sh               # IndicPhotoOCR's own environment
 uv run kocr-bench fetch                   # the 235 page images, checked against their SHA-256
-uv run kocr-bench models                  # the 3 Tesseract models, checked
+uv run kocr-bench models                  # the 4 Tesseract models, checked; one whose release is not out yet is skipped
 ./scripts/run-local.sh                    # every local system, 1 at a time, with time limits
 uv run kocr-bench report                  # results/results.json and results/results.md
 ```
@@ -80,7 +82,7 @@ Gemini, Google Document AI and Sarvam Vision are listed in `src/kocr_bench/syste
 
 ## Related
 
-- [kannada-ocr](https://github.com/openkannada/kannada-ocr): the fine-tuned Tesseract model `kan_ft_ofl3` scored here, with its own training benchmark.
+- [kannada-ocr](https://github.com/openkannada/kannada-ocr): the fine-tuned Tesseract models `kan_ft_ofl3` and `kan_ft_ofl4` scored here, with their own training benchmark.
 - [kannadi](https://github.com/openkannada/kannadi): the Kannada normalization profile used in the robustness check.
 - [openkannada.org/ocr](https://openkannada.org/ocr/): the OCR page on the site.
 

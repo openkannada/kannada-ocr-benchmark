@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import os
 import subprocess
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -34,6 +35,12 @@ MODELS = {
         "url": "https://github.com/openkannada/kannada-ocr/releases/download/v0.2.0/kan_ft_ofl3.traineddata",
         "license": "Apache-2.0",
         "label": "Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0)",
+    },
+    "kan_ft_ofl4": {
+        "sha256": "4b7610d43b65e152ae0d093f2303df7c22ca516bf1745c9816d42222c63bbf30",
+        "url": "https://github.com/openkannada/kannada-ocr/releases/download/v0.3.0/kan_ft_ofl4.traineddata",
+        "license": "Apache-2.0",
+        "label": "Tesseract, Open Kannada kan_ft_ofl4 (v0.3.0 release candidate)",
     },
 }
 PAGE_MODES = (3, 4)
@@ -96,31 +103,57 @@ def systems(tessdata: Path) -> list[System]:
     return out
 
 
-def fetch_models(tessdata: Path) -> None:
-    """Downloads each model once and checks its SHA-256.
+def release_tag(url: str) -> str | None:
+    """The tag in a GitHub release download URL, .../releases/download/<tag>/<file>, else None."""
+    if "/releases/download/" not in url:
+        return None
+    return url.split("/releases/download/")[1].split("/")[0]
 
-    While the v0.2.0 release is a draft, its file needs `gh` with access to openkannada/kannada-ocr.
-    """
+
+def download(url: str, path: Path) -> bool:
+    """Fetches 1 model file; False when its release cannot be fetched, so other systems still run.
+
+    The file is written under a temporary name first, so a broken transfer leaves nothing behind."""
+    part = path.with_name(path.name + ".part")
+    try:
+        urllib.request.urlretrieve(url, part)
+        part.rename(path)
+        return True
+    except urllib.error.HTTPError as error:
+        tag = release_tag(url)
+        if tag is None:
+            raise
+        reason = f"HTTP {error.code}"
+    finally:
+        part.unlink(missing_ok=True)
+    # A draft release is visible to `gh` with access to the repository, not to plain HTTP.
+    try:
+        result = subprocess.run(
+            [
+                *("gh", "release", "download", tag, "--repo", "openkannada/kannada-ocr"),
+                *("--pattern", path.name, "--dir", str(path.parent)),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except FileNotFoundError:
+        print(f"{path.name}: {reason}, and `gh` is not installed", file=sys.stderr)
+        return False
+    if result.returncode == 0:
+        return True
+    print(f"{path.name}: {reason}, and release {tag}: {result.stderr.strip()}", file=sys.stderr)
+    return False
+
+
+def fetch_models(tessdata: Path) -> list[str]:
+    """Downloads each model once, checks its SHA-256, and returns the models it could not fetch."""
     tessdata.mkdir(parents=True, exist_ok=True)
+    missing = []
     for lang, model in MODELS.items():
         path = tessdata / f"{lang}.traineddata"
-        if not path.exists():
-            try:
-                urllib.request.urlretrieve(model["url"], path)
-            except urllib.error.HTTPError:
-                subprocess.run(
-                    [
-                        "gh",
-                        "release",
-                        "download",
-                        "v0.2.0",
-                        "--repo",
-                        "openkannada/kannada-ocr",
-                        "--pattern",
-                        path.name,
-                        "--dir",
-                        str(tessdata),
-                    ],
-                    check=True,
-                )
+        if not path.exists() and not download(model["url"], path):
+            missing.append(lang)
+            continue
         check_model(tessdata, lang)
+    return missing

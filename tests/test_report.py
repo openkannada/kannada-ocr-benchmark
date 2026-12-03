@@ -142,3 +142,11 @@ def test_private_systems_stay_out_of_the_public_tables(tmp_path):
     assert private["cer_difference"]["all"][0] == 0
     assert (results / "private" / "lipignani.json").exists()
     assert "lipignani" not in robustness(gold, results, fake_kannadi(tmp_path, "cat"))["systems"]
+
+
+def test_a_difference_that_rounds_to_zero_prints_without_a_sign():
+    from kocr_bench.report import pct
+
+    assert pct(-0.0004) == "0.0"
+    assert pct(-0.0043) == "-0.4"
+    assert pct(0.061) == "6.1"
