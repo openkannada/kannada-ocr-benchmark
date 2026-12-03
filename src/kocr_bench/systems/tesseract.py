@@ -111,15 +111,23 @@ def release_tag(url: str) -> str | None:
 
 
 def download(url: str, path: Path) -> bool:
-    """Fetches 1 model file; False when its release is not out yet, so other systems still run."""
+    """Fetches 1 model file; False when its release cannot be fetched, so other systems still run.
+
+    The file is written under a temporary name first, so a broken transfer leaves nothing behind."""
+    part = path.with_name(path.name + ".part")
     try:
-        urllib.request.urlretrieve(url, path)
+        urllib.request.urlretrieve(url, part)
+        part.rename(path)
         return True
     except urllib.error.HTTPError as error:
         tag = release_tag(url)
         if tag is None:
             raise
-        # A draft release is visible to `gh` with access to the repository, not to plain HTTP.
+        reason = f"HTTP {error.code}"
+    finally:
+        part.unlink(missing_ok=True)
+    # A draft release is visible to `gh` with access to the repository, not to plain HTTP.
+    try:
         result = subprocess.run(
             [
                 *("gh", "release", "download", tag, "--repo", "openkannada/kannada-ocr"),
@@ -129,10 +137,13 @@ def download(url: str, path: Path) -> bool:
             text=True,
             check=False,
         )
-        if result.returncode == 0:
-            return True
-        print(f"{path.name}: HTTP {error.code}, and release {tag}: {result.stderr.strip()}", file=sys.stderr)
+    except FileNotFoundError:
+        print(f"{path.name}: {reason}, and `gh` is not installed", file=sys.stderr)
         return False
+    if result.returncode == 0:
+        return True
+    print(f"{path.name}: {reason}, and release {tag}: {result.stderr.strip()}", file=sys.stderr)
+    return False
 
 
 def fetch_models(tessdata: Path) -> list[str]:

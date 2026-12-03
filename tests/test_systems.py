@@ -62,11 +62,41 @@ def test_an_unpublished_release_is_skipped_and_the_other_models_still_load(tmp_p
         "run",
         lambda *a, **k: subprocess.CompletedProcess(a, 1, "", "release not found"),
     )
-    monkeypatch.setattr(tesseract, "check_model", lambda tessdata, lang: None)
+    checked = []
+    monkeypatch.setattr(tesseract, "check_model", lambda tessdata, lang: checked.append(lang))
     for lang in tesseract.MODELS:
         if lang != "kan_ft_ofl4":
             (tmp_path / f"{lang}.traineddata").write_bytes(b"model")
     assert tesseract.fetch_models(tmp_path) == ["kan_ft_ofl4"]
+    assert "kan_ft_ofl4" not in checked and len(checked) == len(tesseract.MODELS) - 1
+
+
+def test_a_missing_gh_counts_as_an_unpublished_release(tmp_path, monkeypatch):
+    from kocr_bench.systems import tesseract
+
+    def no_gh(*args, **kwargs):
+        raise FileNotFoundError("gh")
+
+    monkeypatch.setattr(tesseract.urllib.request, "urlretrieve", _http_404)
+    monkeypatch.setattr(tesseract.subprocess, "run", no_gh)
+    assert not tesseract.download(tesseract.MODELS["kan_ft_ofl4"]["url"], tmp_path / "m.traineddata")
+
+
+def test_a_broken_transfer_leaves_no_file(tmp_path, monkeypatch):
+    import urllib.error
+
+    import pytest
+
+    from kocr_bench.systems import tesseract
+
+    def broken(url, path):
+        Path(path).write_bytes(b"half")
+        raise urllib.error.ContentTooShortError("short", None)
+
+    monkeypatch.setattr(tesseract.urllib.request, "urlretrieve", broken)
+    with pytest.raises(urllib.error.ContentTooShortError):
+        tesseract.download(tesseract.MODELS["kan"]["url"], tmp_path / "kan.traineddata")
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_a_failed_plain_download_keeps_its_http_error(tmp_path, monkeypatch):
