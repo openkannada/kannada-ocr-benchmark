@@ -32,9 +32,16 @@ def test_vendors_have_no_runner_until_approved():
 
 def test_both_tesseract_models_and_page_modes_are_registered():
     keys = set(registry(Path("data/tessdata")))
-    for model in ("kan", "kan_tessdata", "kan_ft_ofl3"):
+    for model in ("kan", "kan_tessdata", "kan_ft_ofl3", "kan_ft_ofl4"):
         for mode in (3, 4):
             assert f"tesseract-{model}-psm{mode}" in keys
+
+
+def test_draft_release_downloads_use_the_tag_in_the_model_url():
+    from kocr_bench.systems.tesseract import MODELS, release_tag
+
+    assert release_tag(MODELS["kan_ft_ofl3"]["url"]) == "v0.2.0"
+    assert release_tag(MODELS["kan_ft_ofl4"]["url"]) == "v0.3.0"
 
 
 def test_indicphotoocr_reply_becomes_lines():

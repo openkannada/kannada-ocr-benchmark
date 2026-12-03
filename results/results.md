@@ -17,12 +17,14 @@ Character error rate (CER) and word error rate (WER), in percent, after normaliz
 |---|---|---|---|---|---|
 | Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | 2.5 [1.4, 3.9] | 4.7 [3.9, 5.5] | 3.7 [2.5, 5.4] | 4.0 [3.3, 4.8] | 26.3 |
 | dots.mocr, 8-bit MLX build | 3.5 [2.7, 4.6] | 5.8 [5.0, 6.6] | 4.4 [3.2, 6.1] | 4.9 [4.2, 5.7] | 78.37 |
-| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 2.8 [1.7, 4.3] | 7.4 [6.1, 9.1] | 6.1 [4.4, 8.1] | 6.1 [5.1, 7.4] | 1.67 |
-| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 2.9 [1.8, 4.4] | 8.8 [6.9, 11.1] | 8.9 [5.8, 12.6] | 7.8 [6.3, 9.8] | 1.65 |
-| Tesseract, stock kan (tessdata_best), page mode 4 | 3.6 [2.3, 5.6] | 10.2 [8.4, 12.5] | 8.4 [6.1, 10.9] | 8.4 [6.9, 10.1] | 1.66 |
-| Tesseract, stock kan (tessdata, the default install), page mode 4 | 3.7 [2.3, 5.8] | 10.4 [8.5, 12.8] | 8.5 [6.2, 11.1] | 8.6 [7.0, 10.3] | 1.1 |
-| Tesseract, stock kan (tessdata_best), page mode 3 | 3.7 [2.4, 5.6] | 11.8 [9.4, 14.7] | 11.3 [7.7, 15.5] | 10.3 [8.4, 12.6] | 1.73 |
-| Tesseract, stock kan (tessdata, the default install), page mode 3 | 3.8 [2.4, 5.9] | 11.9 [9.5, 14.8] | 11.4 [7.8, 15.6] | 10.4 [8.4, 12.7] | 1.26 |
+| Tesseract, Open Kannada kan_ft_ofl4 (v0.3.0 release candidate), page mode 4 | 2.7 [1.6, 4.2] | 6.9 [5.7, 8.5] | 5.7 [4.2, 7.5] | 5.8 [4.8, 6.9] | 1.23 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 2.7 [1.6, 4.2] | 7.4 [6.0, 9.0] | 5.9 [4.3, 8.0] | 6.1 [5.0, 7.3] | 1.24 |
+| Tesseract, Open Kannada kan_ft_ofl4 (v0.3.0 release candidate), page mode 3 | 2.8 [1.7, 4.2] | 8.4 [6.6, 10.5] | 8.6 [5.7, 12.2] | 7.5 [6.0, 9.4] | 1.24 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 2.8 [1.7, 4.3] | 8.8 [6.9, 11.1] | 8.9 [5.8, 12.6] | 7.8 [6.3, 9.8] | 1.24 |
+| Tesseract, stock kan (tessdata_best), page mode 4 | 3.6 [2.2, 5.5] | 10.2 [8.4, 12.5] | 8.2 [6.1, 10.7] | 8.4 [6.9, 10.0] | 1.15 |
+| Tesseract, stock kan (tessdata, the default install), page mode 4 | 3.7 [2.3, 5.6] | 10.4 [8.5, 12.8] | 8.3 [6.1, 10.7] | 8.5 [7.0, 10.2] | 0.72 |
+| Tesseract, stock kan (tessdata_best), page mode 3 | 3.6 [2.3, 5.5] | 11.8 [9.4, 14.7] | 11.2 [7.7, 15.4] | 10.2 [8.3, 12.5] | 1.15 |
+| Tesseract, stock kan (tessdata, the default install), page mode 3 | 3.7 [2.4, 5.7] | 12.0 [9.6, 14.9] | 11.2 [7.7, 15.3] | 10.3 [8.4, 12.6] | 0.74 |
 | EasyOCR 1.7.2, Kannada and English | 6.4 [4.7, 8.7] | 17.7 [15.4, 20.4] | 12.2 [9.4, 15.4] | 13.7 [11.7, 16.1] | 2.8 |
 | IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer | 9.7 [7.9, 11.9] | 16.1 [14.3, 17.9] | 12.9 [10.6, 15.5] | 13.8 [12.4, 15.3] | 13.24 |
 
@@ -32,12 +34,14 @@ Character error rate (CER) and word error rate (WER), in percent, after normaliz
 |---|---|---|---|---|---|
 | Surya 2.5, 8-bit (surya-ocr 0.24.0), full-page mode | 14.8 [9.8, 21.2] | 30.8 [27.6, 34.4] | 21.7 [16.4, 27.7] | 24.6 [21.4, 28.3] | 26.3 |
 | dots.mocr, 8-bit MLX build | 15.5 [11.6, 21.6] | 32.6 [29.7, 35.7] | 22.1 [16.4, 28.4] | 25.7 [22.3, 29.5] | 78.37 |
-| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 16.3 [11.1, 23.9] | 43.1 [37.5, 49.5] | 31.5 [24.9, 38.1] | 34.2 [29.4, 39.6] | 1.67 |
-| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 16.4 [11.1, 24.3] | 45.4 [39.1, 52.1] | 35.5 [27.7, 43.3] | 36.8 [31.6, 42.6] | 1.65 |
-| Tesseract, stock kan (tessdata_best), page mode 4 | 19.6 [13.2, 29.0] | 49.1 [42.9, 55.9] | 37.3 [29.8, 44.8] | 39.7 [34.2, 45.7] | 1.66 |
-| Tesseract, stock kan (tessdata, the default install), page mode 4 | 19.5 [13.1, 28.9] | 49.4 [43.2, 56.1] | 37.4 [29.9, 44.9] | 39.8 [34.2, 45.8] | 1.1 |
-| Tesseract, stock kan (tessdata_best), page mode 3 | 19.8 [13.3, 29.4] | 51.7 [44.7, 58.8] | 41.3 [32.5, 50.0] | 42.4 [36.4, 48.8] | 1.73 |
-| Tesseract, stock kan (tessdata, the default install), page mode 3 | 19.8 [13.2, 29.7] | 51.8 [44.9, 58.8] | 41.3 [32.7, 49.9] | 42.5 [36.5, 48.9] | 1.26 |
+| Tesseract, Open Kannada kan_ft_ofl4 (v0.3.0 release candidate), page mode 4 | 16.0 [10.7, 24.0] | 40.2 [35.1, 45.8] | 30.0 [24.3, 35.7] | 32.3 [27.9, 37.1] | 1.23 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 4 | 16.2 [10.9, 24.0] | 42.9 [37.2, 49.2] | 31.2 [24.7, 37.8] | 33.9 [29.1, 39.3] | 1.24 |
+| Tesseract, Open Kannada kan_ft_ofl4 (v0.3.0 release candidate), page mode 3 | 16.0 [10.7, 24.0] | 42.6 [36.7, 48.8] | 34.5 [27.3, 41.7] | 35.1 [30.3, 40.4] | 1.24 |
+| Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0), page mode 3 | 16.3 [10.9, 24.4] | 45.2 [38.8, 51.9] | 35.6 [27.8, 43.2] | 36.7 [31.5, 42.5] | 1.24 |
+| Tesseract, stock kan (tessdata_best), page mode 4 | 19.6 [13.2, 29.0] | 49.2 [43.0, 56.0] | 37.1 [29.6, 44.5] | 39.6 [34.1, 45.6] | 1.15 |
+| Tesseract, stock kan (tessdata, the default install), page mode 4 | 20.0 [13.5, 29.6] | 49.7 [43.6, 56.4] | 37.1 [29.7, 44.5] | 39.9 [34.5, 45.9] | 0.72 |
+| Tesseract, stock kan (tessdata_best), page mode 3 | 19.8 [13.2, 29.5] | 51.8 [44.8, 58.9] | 41.4 [32.6, 50.2] | 42.5 [36.5, 49.0] | 1.15 |
+| Tesseract, stock kan (tessdata, the default install), page mode 3 | 20.1 [13.5, 29.9] | 52.2 [45.3, 59.3] | 41.5 [32.8, 50.2] | 42.8 [36.8, 49.3] | 0.74 |
 | EasyOCR 1.7.2, Kannada and English | 37.3 [30.1, 47.2] | 85.2 [77.9, 92.8] | 60.9 [50.2, 70.9] | 67.9 [60.2, 76.2] | 2.8 |
 | IndicPhotoOCR 1.3.1, TextBPN++ and the Kannada PARSeq recognizer | 59.3 [45.7, 75.1] | 90.6 [83.6, 98.7] | 67.8 [57.4, 78.0] | 76.5 [69.4, 84.2] | 13.24 |
 
@@ -52,21 +56,33 @@ CER of the first system minus the second, on the same pages, in points. An inter
 | `tesseract-kan_ft_ofl3-psm3` minus `tesseract-kan-psm3` | degraded | -2.4 [-3.2, -1.5] |
 | `tesseract-kan_ft_ofl3-psm3` minus `tesseract-kan-psm3` | all | -2.4 [-2.9, -1.9] |
 | `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | modern | -0.8 [-1.3, -0.5] |
-| `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | old | -2.8 [-3.4, -2.2] |
+| `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | old | -2.9 [-3.5, -2.3] |
 | `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | degraded | -2.3 [-3.1, -1.6] |
 | `tesseract-kan_ft_ofl3-psm4` minus `tesseract-kan-psm4` | all | -2.3 [-2.8, -1.8] |
 | `surya` minus `dots-mocr` | modern | -1.0 [-1.6, -0.1] |
 | `surya` minus `dots-mocr` | old | -1.1 [-1.6, -0.7] |
 | `surya` minus `dots-mocr` | degraded | -0.7 [-1.0, -0.3] |
 | `surya` minus `dots-mocr` | all | -0.9 [-1.2, -0.6] |
-| `surya` minus `tesseract-kan_ft_ofl3-psm4` | modern | -0.3 [-0.8, 0.0] |
-| `surya` minus `tesseract-kan_ft_ofl3-psm4` | old | -2.7 [-3.9, -1.8] |
-| `surya` minus `tesseract-kan_ft_ofl3-psm4` | degraded | -2.3 [-3.3, -1.5] |
-| `surya` minus `tesseract-kan_ft_ofl3-psm4` | all | -2.2 [-2.9, -1.6] |
-| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | modern | 0.7 [-0.1, 1.3] |
-| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | old | -1.6 [-2.9, -0.5] |
-| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | degraded | -1.7 [-2.7, -0.8] |
-| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | all | -1.3 [-2.0, -0.6] |
+| `surya` minus `tesseract-kan_ft_ofl3-psm4` | modern | -0.2 [-0.7, 0.1] |
+| `surya` minus `tesseract-kan_ft_ofl3-psm4` | old | -2.7 [-3.8, -1.8] |
+| `surya` minus `tesseract-kan_ft_ofl3-psm4` | degraded | -2.2 [-3.0, -1.4] |
+| `surya` minus `tesseract-kan_ft_ofl3-psm4` | all | -2.1 [-2.8, -1.5] |
+| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | modern | 0.8 [-0.1, 1.4] |
+| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | old | -1.6 [-2.8, -0.5] |
+| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | degraded | -1.5 [-2.4, -0.8] |
+| `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | all | -1.2 [-1.9, -0.5] |
+| `tesseract-kan_ft_ofl4-psm3` minus `tesseract-kan_ft_ofl3-psm3` | modern | -0.0 [-0.1, 0.1] |
+| `tesseract-kan_ft_ofl4-psm3` minus `tesseract-kan_ft_ofl3-psm3` | old | -0.4 [-0.7, -0.2] |
+| `tesseract-kan_ft_ofl4-psm3` minus `tesseract-kan_ft_ofl3-psm3` | degraded | -0.3 [-0.7, -0.0] |
+| `tesseract-kan_ft_ofl4-psm3` minus `tesseract-kan_ft_ofl3-psm3` | all | -0.3 [-0.5, -0.1] |
+| `tesseract-kan_ft_ofl4-psm4` minus `tesseract-kan_ft_ofl3-psm4` | modern | -0.0 [-0.1, 0.1] |
+| `tesseract-kan_ft_ofl4-psm4` minus `tesseract-kan_ft_ofl3-psm4` | old | -0.4 [-0.7, -0.2] |
+| `tesseract-kan_ft_ofl4-psm4` minus `tesseract-kan_ft_ofl3-psm4` | degraded | -0.2 [-0.6, 0.0] |
+| `tesseract-kan_ft_ofl4-psm4` minus `tesseract-kan_ft_ofl3-psm4` | all | -0.3 [-0.5, -0.1] |
+| `surya` minus `tesseract-kan_ft_ofl4-psm4` | modern | -0.2 [-0.8, 0.1] |
+| `surya` minus `tesseract-kan_ft_ofl4-psm4` | old | -2.3 [-3.2, -1.5] |
+| `surya` minus `tesseract-kan_ft_ofl4-psm4` | degraded | -2.0 [-2.9, -1.2] |
+| `surya` minus `tesseract-kan_ft_ofl4-psm4` | all | -1.8 [-2.4, -1.3] |
 
 ## Not scored
 

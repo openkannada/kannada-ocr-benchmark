@@ -22,6 +22,9 @@ COMPARISONS = (
     ("surya", "dots-mocr"),
     ("surya", "tesseract-kan_ft_ofl3-psm4"),
     ("dots-mocr", "tesseract-kan_ft_ofl3-psm4"),
+    ("tesseract-kan_ft_ofl4-psm3", "tesseract-kan_ft_ofl3-psm3"),
+    ("tesseract-kan_ft_ofl4-psm4", "tesseract-kan_ft_ofl3-psm4"),
+    ("surya", "tesseract-kan_ft_ofl4-psm4"),
 )
 
 

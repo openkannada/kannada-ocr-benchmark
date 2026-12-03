@@ -35,6 +35,12 @@ MODELS = {
         "license": "Apache-2.0",
         "label": "Tesseract, Open Kannada kan_ft_ofl3 (v0.2.0)",
     },
+    "kan_ft_ofl4": {
+        "sha256": "4b7610d43b65e152ae0d093f2303df7c22ca516bf1745c9816d42222c63bbf30",
+        "url": "https://github.com/openkannada/kannada-ocr/releases/download/v0.3.0/kan_ft_ofl4.traineddata",
+        "license": "Apache-2.0",
+        "label": "Tesseract, Open Kannada kan_ft_ofl4 (v0.3.0 release candidate)",
+    },
 }
 PAGE_MODES = (3, 4)
 """Mode 3 is Tesseract's default and finds columns. Mode 4 assumes 1 column of text, which
@@ -96,10 +102,15 @@ def systems(tessdata: Path) -> list[System]:
     return out
 
 
+def release_tag(url: str) -> str:
+    """The tag in a GitHub release download URL: .../releases/download/<tag>/<file>."""
+    return url.split("/releases/download/")[1].split("/")[0]
+
+
 def fetch_models(tessdata: Path) -> None:
     """Downloads each model once and checks its SHA-256.
 
-    While the v0.2.0 release is a draft, its file needs `gh` with access to openkannada/kannada-ocr.
+    While a release is a draft, its file needs `gh` with access to openkannada/kannada-ocr.
     """
     tessdata.mkdir(parents=True, exist_ok=True)
     for lang, model in MODELS.items():
@@ -113,7 +124,7 @@ def fetch_models(tessdata: Path) -> None:
                         "gh",
                         "release",
                         "download",
-                        "v0.2.0",
+                        release_tag(model["url"]),
                         "--repo",
                         "openkannada/kannada-ocr",
                         "--pattern",

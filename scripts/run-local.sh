@@ -19,7 +19,8 @@ limit_for() {
 }
 if [ $# -eq 0 ]; then
   set -- tesseract-kan-psm3 tesseract-kan-psm4 tesseract-kan_tessdata-psm3 tesseract-kan_tessdata-psm4 \
-    tesseract-kan_ft_ofl3-psm3 tesseract-kan_ft_ofl3-psm4 easyocr surya indicphotoocr dots-mocr
+    tesseract-kan_ft_ofl3-psm3 tesseract-kan_ft_ofl3-psm4 \
+    tesseract-kan_ft_ofl4-psm3 tesseract-kan_ft_ofl4-psm4 easyocr surya indicphotoocr dots-mocr
 fi
 uv sync --locked --extra easyocr --extra surya --extra vlm
 uv run kocr-bench fetch

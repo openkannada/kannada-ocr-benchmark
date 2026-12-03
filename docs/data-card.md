@@ -19,7 +19,7 @@ Every index page in the 5 index categories of Kannada Wikisource was read: 389 b
 | Verdict | Books |
 |---|---|
 | No year on the index page, so the subset is unknown | 118 |
-| `kannada-ocr` v0.2.0 (`kan_ft_ofl3`) trained on its lines (32) or chose its checkpoint on them (4), so it would favor our own model | 36 |
+| `kannada-ocr` v0.2.0 (`kan_ft_ofl3`) and the v0.3.0 release candidate (`kan_ft_ofl4`) trained on its lines (32) or chose their checkpoint on them (4), so it would favor our own model | 36 |
 | Tagged public domain but printed in 1950 or later, so the tag is probably wrong | 8 |
 | Tagged public domain, but by an author who died after 1965 (V. K. Gokak, Gorur Ramaswamy Iyengar, Nanjanagudu Tirumalamba), so the scan may still be in copyright in India | 4 |
 | No license found for the scan | 2 |
@@ -63,7 +63,7 @@ Then each book gives at most 8 modern, 4 old and 8 degraded pages, spread throug
 
 ## Overlap with training text
 
-`kannada-ocr` rendered its synthetic training lines from a corpus of 400,000 lines from the Kannada Wikipedia and Wikisource dumps. `kocr-bench overlap` measures how much gold text that corpus contains, as shared 20-character windows with spaces removed: 0.11% of a page's windows on average, and at most 1.5% on any page (`results/corpus-overlap.json`). The real training lines come only from the excluded books.
+`kannada-ocr` rendered its synthetic training lines from a corpus of 400,000 lines from the Kannada Wikipedia and Wikisource dumps. `kocr-bench overlap` measures how much gold text that corpus contains, as shared 20-character windows with spaces removed: 0.11% of a page's windows on average, and at most 1.5% on any page (`results/corpus-overlap.json`). The real training lines come only from the excluded books. `kan_ft_ofl4` adds synthetic lines rendered in 2 revival fonts from the same corpus, so the same measure covers it.
 
 ## Known limits
 
@@ -80,4 +80,4 @@ Then each book gives at most 8 modern, 4 old and 8 degraded pages, spread throug
 ## Next steps noted, not done here
 
 - **Old-print training data.** Sanchaya's revival fonts (`karnata-f-kittel-font`, `karnata-german-mission-press-typeface`, `karnata-wesleyan-mission-press-typeface`, `karnata-sharada-press-typeface`) are a likely source of synthetic old-print lines for `kannada-ocr`. Check each font's license first.
-- **Upstream contribution.** `tessdata_contrib` has no Kannada model; it is the route for offering `kan_ft_ofl3` to Tesseract users, as an Odia model was.
+- **Upstream contribution.** `tessdata_contrib` has no Kannada model; it is the route for offering the Open Kannada model to Tesseract users, as an Odia model was.
