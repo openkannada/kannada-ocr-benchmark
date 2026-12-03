@@ -42,6 +42,43 @@ def test_draft_release_downloads_use_the_tag_in_the_model_url():
 
     assert release_tag(MODELS["kan_ft_ofl3"]["url"]) == "v0.2.0"
     assert release_tag(MODELS["kan_ft_ofl4"]["url"]) == "v0.3.0"
+    assert release_tag(MODELS["kan"]["url"]) is None
+
+
+def _http_404(url, path):
+    import urllib.error
+
+    raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+
+
+def test_an_unpublished_release_is_skipped_and_the_other_models_still_load(tmp_path, monkeypatch):
+    import subprocess
+
+    from kocr_bench.systems import tesseract
+
+    monkeypatch.setattr(tesseract.urllib.request, "urlretrieve", _http_404)
+    monkeypatch.setattr(
+        tesseract.subprocess,
+        "run",
+        lambda *a, **k: subprocess.CompletedProcess(a, 1, "", "release not found"),
+    )
+    monkeypatch.setattr(tesseract, "check_model", lambda tessdata, lang: None)
+    for lang in tesseract.MODELS:
+        if lang != "kan_ft_ofl4":
+            (tmp_path / f"{lang}.traineddata").write_bytes(b"model")
+    assert tesseract.fetch_models(tmp_path) == ["kan_ft_ofl4"]
+
+
+def test_a_failed_plain_download_keeps_its_http_error(tmp_path, monkeypatch):
+    import urllib.error
+
+    import pytest
+
+    from kocr_bench.systems import tesseract
+
+    monkeypatch.setattr(tesseract.urllib.request, "urlretrieve", _http_404)
+    with pytest.raises(urllib.error.HTTPError):
+        tesseract.download(tesseract.MODELS["kan"]["url"], tmp_path / "kan.traineddata")
 
 
 def test_indicphotoocr_reply_becomes_lines():

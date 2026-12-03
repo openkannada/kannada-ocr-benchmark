@@ -71,11 +71,11 @@ CER of the first system minus the second, on the same pages, in points. An inter
 | `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | old | -1.6 [-2.8, -0.5] |
 | `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | degraded | -1.5 [-2.4, -0.8] |
 | `dots-mocr` minus `tesseract-kan_ft_ofl3-psm4` | all | -1.2 [-1.9, -0.5] |
-| `tesseract-kan_ft_ofl4-psm3` minus `tesseract-kan_ft_ofl3-psm3` | modern | -0.0 [-0.1, 0.1] |
+| `tesseract-kan_ft_ofl4-psm3` minus `tesseract-kan_ft_ofl3-psm3` | modern | 0.0 [-0.1, 0.1] |
 | `tesseract-kan_ft_ofl4-psm3` minus `tesseract-kan_ft_ofl3-psm3` | old | -0.4 [-0.7, -0.2] |
-| `tesseract-kan_ft_ofl4-psm3` minus `tesseract-kan_ft_ofl3-psm3` | degraded | -0.3 [-0.7, -0.0] |
+| `tesseract-kan_ft_ofl4-psm3` minus `tesseract-kan_ft_ofl3-psm3` | degraded | -0.3 [-0.7, 0.0] |
 | `tesseract-kan_ft_ofl4-psm3` minus `tesseract-kan_ft_ofl3-psm3` | all | -0.3 [-0.5, -0.1] |
-| `tesseract-kan_ft_ofl4-psm4` minus `tesseract-kan_ft_ofl3-psm4` | modern | -0.0 [-0.1, 0.1] |
+| `tesseract-kan_ft_ofl4-psm4` minus `tesseract-kan_ft_ofl3-psm4` | modern | 0.0 [-0.1, 0.1] |
 | `tesseract-kan_ft_ofl4-psm4` minus `tesseract-kan_ft_ofl3-psm4` | old | -0.4 [-0.7, -0.2] |
 | `tesseract-kan_ft_ofl4-psm4` minus `tesseract-kan_ft_ofl3-psm4` | degraded | -0.2 [-0.6, 0.0] |
 | `tesseract-kan_ft_ofl4-psm4` minus `tesseract-kan_ft_ofl3-psm4` | all | -0.3 [-0.5, -0.1] |
@@ -104,7 +104,7 @@ CER of the first system minus the second, on the same pages, in points. An inter
 
 | Project | Status | Source | Checked |
 |---|---|---|---|
-| Sanchaya OCR web tool (sanchaya/ocrsanchaya, MIT) | Runs tesseract.js 2.0.0-alpha.13 in the browser with the kan model from tessdata.projectnaptha.com/4.0.0, which is byte for byte the kan model of tesseract-ocr/tessdata. That model is scored here as tesseract-kan_tessdata, with Tesseract 5.5.4. | https://github.com/sanchaya/ocrsanchaya | 2026-11-19 |
+| Sanchaya OCR web tool (sanchaya/ocrsanchaya, MIT) | Runs tesseract.js 2.0.0-alpha.13 in the browser with the kan model from tessdata.projectnaptha.com/4.0.0, which is byte for byte the kan model of tesseract-ocr/tessdata. That model is scored here as tesseract-kan_tessdata, with Tesseract 5.5.5. | https://github.com/sanchaya/ocrsanchaya | 2026-11-19 |
 | Sanchaya Tesseract training (sanchaya/tesseract-training-kannada, Apache-2.0) | No released model: its tessdata_best folder holds only a placeholder file, so there is nothing to score. | https://github.com/sanchaya/tesseract-training-kannada | 2026-11-19 |
 | Tesseract contributed models (sanchaya/tessdata_contrib, Apache-2.0) | No Kannada model. | https://github.com/sanchaya/tessdata_contrib | 2026-11-19 |
 | Lipi Gnani, MILE lab, IISc (MILE-IISc/MILE-OCR-Engine) | Source and models are on GitHub with no license in any MILE-IISc repository. It is scored privately, in a local Docker container with no network, built by scripts/lipignani.sh; none of its code or models is stored here, and its scores are held until the MILE lab has seen them. | https://github.com/MILE-IISc/MILE-OCR-Engine | 2026-11-19 |

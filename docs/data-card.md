@@ -79,5 +79,5 @@ Then each book gives at most 8 modern, 4 old and 8 degraded pages, spread throug
 
 ## Next steps noted, not done here
 
-- **Old-print training data.** Sanchaya's revival fonts (`karnata-f-kittel-font`, `karnata-german-mission-press-typeface`, `karnata-wesleyan-mission-press-typeface`, `karnata-sharada-press-typeface`) are a likely source of synthetic old-print lines for `kannada-ocr`. Check each font's license first.
+- **Old-print training data.** `kan_ft_ofl4` renders synthetic lines in 2 of Sanchaya's revival fonts, `karnata-f-kittel-font` and `karnata-wesleyan-mission-press-typeface`, both under OFL-1.1. `karnata-german-mission-press-typeface` draws some syllables wrong and was left out. `karnata-sharada-press-typeface` has not been checked yet.
 - **Upstream contribution.** `tessdata_contrib` has no Kannada model; it is the route for offering the Open Kannada model to Tesseract users, as an Odia model was.

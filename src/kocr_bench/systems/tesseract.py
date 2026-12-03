@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import os
 import subprocess
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -102,36 +103,46 @@ def systems(tessdata: Path) -> list[System]:
     return out
 
 
-def release_tag(url: str) -> str:
-    """The tag in a GitHub release download URL: .../releases/download/<tag>/<file>."""
+def release_tag(url: str) -> str | None:
+    """The tag in a GitHub release download URL, .../releases/download/<tag>/<file>, else None."""
+    if "/releases/download/" not in url:
+        return None
     return url.split("/releases/download/")[1].split("/")[0]
 
 
-def fetch_models(tessdata: Path) -> None:
-    """Downloads each model once and checks its SHA-256.
+def download(url: str, path: Path) -> bool:
+    """Fetches 1 model file; False when its release is not out yet, so other systems still run."""
+    try:
+        urllib.request.urlretrieve(url, path)
+        return True
+    except urllib.error.HTTPError as error:
+        tag = release_tag(url)
+        if tag is None:
+            raise
+        # A draft release is visible to `gh` with access to the repository, not to plain HTTP.
+        result = subprocess.run(
+            [
+                *("gh", "release", "download", tag, "--repo", "openkannada/kannada-ocr"),
+                *("--pattern", path.name, "--dir", str(path.parent)),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode == 0:
+            return True
+        print(f"{path.name}: HTTP {error.code}, and release {tag}: {result.stderr.strip()}", file=sys.stderr)
+        return False
 
-    While a release is a draft, its file needs `gh` with access to openkannada/kannada-ocr.
-    """
+
+def fetch_models(tessdata: Path) -> list[str]:
+    """Downloads each model once, checks its SHA-256, and returns the models it could not fetch."""
     tessdata.mkdir(parents=True, exist_ok=True)
+    missing = []
     for lang, model in MODELS.items():
         path = tessdata / f"{lang}.traineddata"
-        if not path.exists():
-            try:
-                urllib.request.urlretrieve(model["url"], path)
-            except urllib.error.HTTPError:
-                subprocess.run(
-                    [
-                        "gh",
-                        "release",
-                        "download",
-                        release_tag(model["url"]),
-                        "--repo",
-                        "openkannada/kannada-ocr",
-                        "--pattern",
-                        path.name,
-                        "--dir",
-                        str(tessdata),
-                    ],
-                    check=True,
-                )
+        if not path.exists() and not download(model["url"], path):
+            missing.append(lang)
+            continue
         check_model(tessdata, lang)
+    return missing

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from . import goldset
@@ -66,7 +67,9 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "models":
         from .systems.tesseract import fetch_models
 
-        fetch_models(args.tessdata)
+        missing = fetch_models(args.tessdata)
+        if missing:
+            print(f"not fetched, so their systems will fail: {', '.join(missing)}", file=sys.stderr)
     elif args.command == "run":
         from .run import run
 

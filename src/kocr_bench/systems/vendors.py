@@ -77,7 +77,7 @@ OTHER_WORK = [
         name="Sanchaya OCR web tool (sanchaya/ocrsanchaya, MIT)",
         status="Runs tesseract.js 2.0.0-alpha.13 in the browser with the kan model from "
         "tessdata.projectnaptha.com/4.0.0, which is byte for byte the kan model of tesseract-ocr/tessdata. "
-        "That model is scored here as tesseract-kan_tessdata, with Tesseract 5.5.4.",
+        "That model is scored here as tesseract-kan_tessdata, with Tesseract 5.5.5.",
         source="https://github.com/sanchaya/ocrsanchaya",
         checked="2026-11-19",
     ),
